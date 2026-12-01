@@ -25,6 +25,7 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --logo-invert: 1;
   --page: #091c16;
   --surface: #10281f;
   --surface-muted: #183329;
@@ -53,9 +54,8 @@ main:focus { outline: none; }
 .linktag-page { width: min(1136px, calc(100% - 80px)); margin-inline: auto; }
 .site-header { min-height: 112px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border); }
 .wordmark { display: inline-flex; align-items: center; justify-content: center; width: 132px; height: 64px; flex-shrink: 0; }
-.brand-logo { display: block; width: 100%; height: 100%; object-fit: contain; filter: brightness(0); }
-[data-theme="dark"] .brand-logo { filter: none; }
-.brand-logo-footer { width: 86px; height: 42px; }
+.brand-logo { display: block; width: 100%; height: auto; object-fit: contain; padding: 4px; filter: brightness(0) invert(var(--logo-invert, 0)); }
+.brand-logo-footer { width: 86px; }
 .header-actions { display: flex; gap: 10px; }
 .linktag-page .lt-button { min-height: 44px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: none; border-radius: 12px; font-weight: 450; line-height: 1.4; transition: background 160ms ease, border-color 160ms ease; --tw-ring-color: transparent; }
 .linktag-page .lt-button:hover { background: var(--hover); border-color: #8fa58c; }

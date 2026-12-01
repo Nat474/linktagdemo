@@ -1,36 +1,39 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Link from "next/link";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/ArrowUpRight";
 import { templateCategories, type TemplateCategory, type TemplateDefinition } from "@/data/templates";
+import TemplatePreviewCard from "./TemplatePreviewCard";
 
-type GalleryItem = Pick<TemplateDefinition, "slug" | "title" | "description" | "category" | "audienceTags" | "styleLabel"> & { preview: ReactNode; current?: boolean };
+type GalleryItem = Pick<TemplateDefinition, "slug" | "title" | "description" | "category" | "origin" | "creator"> & { preview: ReactNode };
+
+const categories = ["All", ...templateCategories] as const;
+const origins = [{ id: "all", label: "All" }, { id: "builtin", label: "Built by LinkTag" }, { id: "community-sample", label: "Community" }] as const;
 
 export default function TemplateGallery({ items }: { items: GalleryItem[] }) {
   const [category, setCategory] = useState<TemplateCategory | "All">("All");
-  const visible = category === "All" ? items : items.filter(item => item.category === category);
+  const [origin, setOrigin] = useState<(typeof origins)[number]["id"]>("all");
+  const visible = items.filter(item => (category === "All" || item.category === category) && (origin === "all" || item.origin === origin));
 
   return (
     <>
-      <div className="gallery-toolbar">
-        <div className="template-filters" role="group" aria-label="Filter templates by audience">
-          {(["All", ...templateCategories] as const).map(value => <button type="button" key={value} aria-pressed={category === value} aria-controls="template-results" onClick={() => setCategory(value)}>{value}<span>{value === "All" ? items.length : items.filter(item => item.category === value).length}</span></button>)}
-        </div>
-        <p className="gallery-count" role="status" aria-live="polite">{visible.length} {visible.length === 1 ? "design" : "designs"} to make your own</p>
-      </div>
-      <div id="template-results" className="templates-grid">
-        {visible.map(template => (
-          <article className="template-card" key={template.slug}>
-            <Link href={`/templates/${template.slug}`} className="template-image-link" aria-label={`View ${template.title} template preview`}>{template.preview}</Link>
-            <div className="template-card-content">
-              <div className="template-audience-tags">{template.audienceTags.map(tag => <span key={tag}>{tag}</span>)}</div>
-              <div className="template-title-row"><h2>{template.title}</h2>{template.current && <span className="template-current">Current design</span>}</div>
-              <p>{template.description}</p>
-              <div className="template-card-bottom"><span>{template.styleLabel}</span><Link href={`/templates/${template.slug}`} aria-label={`View ${template.title} preview`}>View preview<ArrowUpRightIcon size={16} /></Link></div>
-            </div>
-          </article>
+      <div className="catalog-filters template-origin-filters" role="group" aria-label="Filter templates by origin">
+        {origins.map(value => (
+          <button key={value.id} type="button" aria-pressed={origin === value.id} aria-controls="template-results" onClick={() => setOrigin(value.id)}>
+            {value.label}
+          </button>
         ))}
+      </div>
+      <div className="catalog-filters" role="group" aria-label="Filter templates by audience">
+        {categories.map(value => (
+          <button key={value} type="button" aria-pressed={category === value} aria-controls="template-results" onClick={() => setCategory(value)}>
+            {value}
+          </button>
+        ))}
+      </div>
+      <p className="catalog-count" role="status">{visible.length} {visible.length === 1 ? "template" : "templates"}</p>
+      {visible.length === 0 && <p>No templates match these filters.</p>}
+      <div id="template-results" className="template-preview-grid">
+        {visible.map(template => <TemplatePreviewCard key={template.slug} template={template} preview={template.preview} />)}
       </div>
     </>
   );

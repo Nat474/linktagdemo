@@ -1,0 +1,44 @@
+import demo from "./demo.json";
+
+export const doomProfile = {
+  slug: demo.doomProfileSlug,
+  name: "Jamie Park’s Doom Files",
+  templateSlug: null,
+  description: "Doctor Doom rereads, armor studies, and Jamie’s plans for Doomsday opening night.",
+  art: "/images/discovery/jamie-doom-notebook.webp",
+  unlisted: true,
+} as const;
+
+export const ownedProfiles = [
+  { slug: demo.currentProfileSlug, name: "Campus Notes", templateSlug: "campus-notes", description: "Design school, works in progress, and campus life.", art: null, unlisted: false },
+  { slug: "jamie-after-dark", name: "Jamie After Dark", templateSlug: "after-hours", description: "Co-op nights, cozy games, and a growing collection of pixel art.", art: "/images/discovery/after-dark.webp", unlisted: false },
+  doomProfile,
+] as const;
+
+export const materials = [
+  { id: "laminated", name: "Laminated", price: 79, detail: "Lightweight with a matte finish" },
+  { id: "acrylic", name: "Acrylic", price: 229, detail: "Clear edges and a glossy finish" },
+] as const;
+
+export const artworkPresets = [
+  { id: "orbit", name: "Pink Orbit", mark: "✦" },
+  { id: "pixel", name: "Pixel Meadow", mark: "✿" },
+  { id: "moon", name: "Midnight Loop", mark: "☾" },
+] as const;
+
+export const cosmetics = [
+  { id: "orbit", name: "Pink Orbit", type: "Profile border", price: 49, mark: "✦", detail: "A soft pink frame with a ring of tiny stars." },
+  { id: "pixel", name: "Pixel Meadow", type: "Background", price: 79, mark: "✿", detail: "A lime and evergreen palette for a pixel-art profile." },
+  { id: "moon", name: "Midnight Loop", type: "Profile effect", price: 129, mark: "☾", detail: "A midnight-blue accent with moons and a violet glow." },
+] as const;
+
+export const plans = [
+  { name: "Free", price: 0, features: ["Core design tools", "Starter templates", "Profile links and QR sharing"] },
+  { name: "Lite", price: 49, features: ["More room for identities", "Additional media storage"] },
+  { name: "Pro", price: 99, features: ["Advanced effects", "Profile music and visitor insights"] },
+  { name: "Plus", price: 199, features: ["Higher profile and media limits", "Advanced publishing options"] },
+] as const;
+
+export function peso(amount: number) {
+  return new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 }).format(amount);
+}

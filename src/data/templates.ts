@@ -66,9 +66,11 @@ export type TemplateDefinition = {
   styleLabel: string;
   renderer: TemplateRenderer;
   identity: DemoIdentity;
+  origin: "builtin" | "community-sample";
+  creator?: string;
 };
 
-export const templates: readonly TemplateDefinition[] = [
+const builtInTemplates: readonly Omit<TemplateDefinition, "origin" | "creator">[] = [
   { slug: "campus-notes", renderer: "campus-notes", title: "Campus Notes", category: "Student", audienceTags: ["Student", "University"], styleLabel: "Notebook · Cream & cobalt", description: "A bright little notebook for your studies, projects, and whatever comes next.", identity: campus },
   { slug: "stack", renderer: "stack", title: "Stack", category: "Portfolio", audienceTags: ["Portfolio", "Developer"], styleLabel: "Technical · Graphite & mint", description: "Good code deserves a good introduction. A focused home for the things you build.", identity: developer },
   { slug: "aperture", renderer: "aperture", title: "Aperture", category: "Portfolio", audienceTags: ["Portfolio", "Photographer"], styleLabel: "Editorial · Ivory & charcoal", description: "Let the pictures lead. An editorial canvas for your eye and your point of view.", identity: photographer },
@@ -78,6 +80,24 @@ export const templates: readonly TemplateDefinition[] = [
   { slug: "portfolio", renderer: "portfolio", title: "Portfolio", category: "Portfolio", audienceTags: ["Portfolio", "Designer"], styleLabel: "Original · Linktag green", description: "Let your work do the talking. A home for your projects, skills, and next collaboration.", identity: profile },
   { slug: "student", renderer: "student", title: "Student", category: "Student", audienceTags: ["Student", "Early Career"], styleLabel: "Original · Linktag green", description: "More than a résumé. Share what you’re learning, building, and looking forward to.", identity: student },
   { slug: "business", renderer: "business", title: "Business", category: "Business", audienceTags: ["Business", "Studio"], styleLabel: "Original · Linktag green", description: "A warm introduction to your business. Your story, services, and details in one place.", identity: business },
+];
+
+export const templates: readonly TemplateDefinition[] = [
+  ...builtInTemplates.map((template): TemplateDefinition => ({ ...template, origin: "builtin" })),
+  {
+    slug: "print-club", title: "Print Club", renderer: "campus-notes", category: "Student",
+    description: "A notebook for zines, print experiments, and works in progress.",
+    audienceTags: ["Student", "Illustration"], styleLabel: "Notebook · Cream & cobalt",
+    origin: "community-sample", creator: "Aya Rivera",
+    identity: { ...campus, name: "Aya Rivera", initials: "AR", role: "Printmaker & illustration student", bio: "Drawing, folding, and making little books with friends." },
+  },
+  {
+    slug: "night-signal", title: "Night Signal", renderer: "after-hours", category: "Creator",
+    description: "A late-night page for mixes, upcoming sets, and a few favorite links.",
+    audienceTags: ["Creator", "Music"], styleLabel: "Midnight · Ink & pink",
+    origin: "community-sample", creator: "Micah Santos",
+    identity: { ...musician, name: "Micah Santos", initials: "MS", role: "Independent DJ", bio: "Warm-up sets, basement radio, and records worth staying up for." },
+  },
 ];
 
 export function getTemplate(slug: string) {

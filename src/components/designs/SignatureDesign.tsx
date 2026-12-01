@@ -4,12 +4,12 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { AsteriskSimpleIcon } from "@phosphor-icons/react/dist/ssr/AsteriskSimple";
 import { BracketsAngleIcon } from "@phosphor-icons/react/dist/ssr/BracketsAngle";
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr/GithubLogo";
-import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
 import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
-import { campus, developer, photographer, cafe, coach, musician, type SignatureDesign } from "@/data/designs";
+import { developer, photographer, cafe, coach, musician, type SignatureDesign } from "@/data/designs";
 import type { TemplateDefinition } from "@/data/templates";
 import { SiteFooter } from "../SiteChrome";
+import CampusNotesDesign from "./CampusNotesDesign";
 import ProfileHeader, { type ProfilePresentation } from "../ProfileChrome";
 
 type DesignProps = { compact: boolean };
@@ -21,24 +21,6 @@ function Name({ compact, children, className = "" }: DesignProps & { children: R
 
 function DemoAction({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <span className={`signature-action ${className}`} aria-disabled="true">{children}<ArrowUpRightIcon size={19} /></span>;
-}
-
-function CampusNotes({ compact }: DesignProps) {
-  return (
-    <div className="campus-sheet">
-      <div className="campus-topline"><span>THE NOTEBOOK OF</span><span>Always a work in progress.</span></div>
-      <div className="campus-hero">
-        <div><p className="signature-kicker">Design student. Curious human.</p><Name compact={compact}>Hi, I’m Jamie<span className="campus-period">.</span></Name><p className="campus-intro">{campus.bio}</p><span className="campus-location"><MapPinIcon size={15} />{campus.location}</span></div>
-        <div className="campus-sticker"><AsteriskSimpleIcon size={43} weight="light" /><span>Learning<br />as I go.</span></div>
-      </div>
-      <div className="campus-columns">
-        <section className="campus-learning"><h2>Currently learning</h2><h3>{campus.school}</h3><p>{campus.degree}<br />Class of 2028</p><div className="campus-timeline">{campus.timeline.map(item => <div key={item.year}><span>{item.year}</span><div><h4>{item.title}</h4><p>{item.text}</p></div></div>)}</div><h3 className="campus-toolkit-label">Things in my toolkit</h3><div className="campus-skills">{campus.skills.map(skill => <span key={skill}>{skill}</span>)}</div></section>
-        <section className="campus-projects"><h2>Pages from my practice</h2>{campus.projects.map(project => <article className="campus-project" key={project.number}><div className={`campus-project-art campus-project-${project.number}`}><span>{project.number}</span><strong>{project.title === "The Common Table" ? <>THE<br />COMMON<br />TABLE</> : <>small<br /><i>steps.</i></>}</strong><AsteriskSimpleIcon size={37} weight="light" /></div><p>{project.category}</p><h3>{project.title}</h3>{!compact && <p>{project.text}</p>}</article>)}</section>
-      </div>
-      <div className="campus-bottom"><span>{campus.availability}</span><DemoAction>Let’s make something</DemoAction></div>
-      {!compact && <p className="signature-email">{campus.email}</p>}
-    </div>
-  );
 }
 
 function Stack({ compact }: DesignProps) {
@@ -99,9 +81,10 @@ function AfterHours({ compact }: DesignProps) {
   );
 }
 
-const renderers = { "campus-notes": CampusNotes, stack: Stack, aperture: Aperture, "sunday-cafe": SundayCafe, momentum: Momentum, "after-hours": AfterHours };
+const renderers = { stack: Stack, aperture: Aperture, "sunday-cafe": SundayCafe, momentum: Momentum, "after-hours": AfterHours };
 
 export function SignatureDesignContent({ design, compact = false }: { design: SignatureDesign; compact?: boolean }) {
+  if (design === "campus-notes") return <CampusNotesDesign compact={compact} />;
   const Content = renderers[design];
   return <div className={`signature-design${compact ? " signature-mini" : ""}`} data-design={design}><div className="signature-content"><Content compact={compact} /></div></div>;
 }
@@ -110,7 +93,7 @@ export default function SignatureTemplatePage({ template, design, mode = "templa
   return (
     <div className="signature-page" data-design={design}>
       <a className="skip-link" href="#design-preview">Skip to profile</a>
-      <div className="linktag-page signature-chrome"><ProfileHeader mode={mode} title={template.title} identity={template.identity} publicPath={publicPath} fixedPalette /></div>
+      <div className="linktag-page signature-chrome"><ProfileHeader mode={mode} templateSlug={template.slug} title={template.title} identity={template.identity} publicPath={publicPath} fixedPalette /></div>
       <main id="design-preview" tabIndex={-1}>{mode === "template" && <div className="signature-preview-meta"><span>{template.title}</span><div>{template.audienceTags.map(tag => <span key={tag}>{tag}</span>)}</div><span>Read-only sample</span></div>}<SignatureDesignContent design={design} /></main>
       <div className="linktag-page signature-chrome"><SiteFooter /></div>
     </div>

@@ -12,7 +12,7 @@ function subscribeTheme(onChange: () => void) {
   function onStorage(event: StorageEvent) {
     if (event.key === themeKey || event.key === null) {
       try {
-        document.documentElement.dataset.theme = localStorage.getItem(themeKey) === "dark" ? "dark" : "light";
+        document.documentElement.dataset.theme = localStorage.getItem(themeKey) === "light" ? "light" : "dark";
       } catch { /* The theme toggle still works when storage is unavailable. */ }
       onChange();
     }
@@ -30,7 +30,7 @@ function readTheme() {
 }
 
 export default function ThemeToggle() {
-  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "light");
+  const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "dark");
 
   function toggleTheme() {
     const next = readTheme() === "dark" ? "light" : "dark";

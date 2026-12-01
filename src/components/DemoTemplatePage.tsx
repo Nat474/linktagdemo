@@ -84,7 +84,7 @@ export default function DemoTemplatePage({ kind, mode = "template", publicPath }
   return (
     <div className={`linktag-page ${mode === "template" ? "template-preview-page" : "public-profile-page"} ${kind}-preview-page`}>
       <a className="skip-link" href="#profile">Skip to profile</a>
-      <ProfileHeader mode={mode} title={isStudent ? "Student" : "Business"} identity={isStudent ? student : business} publicPath={publicPath} />
+      <ProfileHeader mode={mode} templateSlug={kind} title={isStudent ? "Student" : "Business"} identity={isStudent ? student : business} publicPath={publicPath} />
       <main id="profile" className="profile-layout" tabIndex={-1}><DemoIdentityCard identity={isStudent ? student : business} isStudent={isStudent} />{isStudent ? <StudentContent /> : <BusinessContent />}</main>
       <SiteFooter />
     </div>

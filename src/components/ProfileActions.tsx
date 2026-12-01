@@ -7,7 +7,7 @@ import { XIcon } from "@phosphor-icons/react/X";
 import { shareProfileLink } from "@/lib/share";
 import demo from "@/data/demo.json";
 
-export default function ProfileActions({ path, name, role }: { path: string; name: string; role: string }) {
+export default function ProfileActions({ path, name, role, copyOnly = false }: { path: string; name: string; role: string; copyOnly?: boolean }) {
   const [notice, setNotice] = useState("");
   const [manual, setManual] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -47,7 +47,7 @@ export default function ProfileActions({ path, name, role }: { path: string; nam
   return (
     <div className="profile-actions">
       <div className="action-buttons">
-        <button className="demo-button" type="button" disabled={busy} onClick={() => act(false)}><ShareNetworkIcon size={17} /><span>Share</span></button>
+        {!copyOnly && <button className="demo-button" type="button" disabled={busy} onClick={() => act(false)}><ShareNetworkIcon size={17} /><span>Share</span></button>}
         <button className="demo-button secondary" type="button" disabled={busy} onClick={() => act(true)}><CopyIcon size={17} /><span>Copy link</span></button>
       </div>
       <div className="action-feedback" role="status" aria-live="polite" aria-atomic="true">

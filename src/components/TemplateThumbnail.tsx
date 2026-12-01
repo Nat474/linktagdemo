@@ -8,8 +8,13 @@ import { student, business, type TemplateDefinition } from "@/data/templates";
 import { isSignatureDesign } from "@/data/designs";
 import { SignatureDesignContent } from "./designs/SignatureDesign";
 import ProjectPreview from "./ProjectPreview";
+import DraftPage from "./demo/DraftPage";
+import { communitySample } from "@/data/communitySamples";
 
 export default function TemplateThumbnail({ template }: { template: TemplateDefinition }) {
+  if (template.origin === "community-sample") {
+    return <div className="signature-thumbnail" data-design={template.renderer} aria-hidden="true" inert><div className="signature-canvas"><DraftPage draft={communitySample(template)} renderer={template.renderer} embedded /></div></div>;
+  }
   if (isSignatureDesign(template.renderer)) {
     return <div className="signature-thumbnail" data-design={template.renderer} aria-hidden="true" inert><div className="signature-canvas"><SignatureDesignContent design={template.renderer} compact /></div></div>;
   }

@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
-import path from "node:path";
-
-const projectRoot = path.resolve(__dirname);
+const projectRoot = process.cwd();
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   turbopack: { root: projectRoot },
   outputFileTracingRoot: projectRoot,
   devIndicators: false,

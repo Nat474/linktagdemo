@@ -1,18 +1,17 @@
-# Linktag Pro logo
+# LinkTag brand assets
 
-The logo comes from the user-supplied `865699008_29160468626881282_1104724023584033359_n.jpg`. The original download is not modified.
+## Current logo
 
-## Files
+- [`public/images/brand/linktag-logo.png`](../public/images/brand/linktag-logo.png) is the original supplied artwork.
+- [`public/images/brand/linktag-logo-transparent.png`](../public/images/brand/linktag-logo-transparent.png) is the background-free version used in the app. The slanted oval, custom lettering, and two stars stay intact. The space inside the oval, including the letter counters, is transparent.
+- [`src/components/BrandLogo.tsx`](../src/components/BrandLogo.tsx) renders the cutout through Next.js Image. Use dark ink on light surfaces and light ink on dark ones, including the green keychain and account panels.
 
-- `public/images/brand/linktagpro-logo.png`: white logo on a genuine alpha-transparent background, tightly framed with a small transparent margin.
-- `public/images/brand/logo-contrast-preview.png`: verification image showing black artwork on a light surface and white artwork on a dark surface.
-- `src/app/icon.svg`: adaptive favicon using the same artwork, dark on light browser themes and white on dark browser themes. Its image is embedded, with no external requests.
-- `src/app/favicon.ico`: transparent fallback favicon containing 64, 32, and 16 pixel versions of the full logo.
+Preserve the logo’s aspect ratio and check legibility at the smallest intended display size.
 
-The shared `BrandLogo` component uses the transparent PNG in the header and footer. CSS changes its monochrome presentation for light and dark surfaces, including the fixed sample themes. No separate replacement wordmark or generic link icon is used for the brand.
+The cutout was made with the built-in ImageGen editor using the supplied PNG and transparent background enabled.
 
-## Background-removal prompt
+> Image edit / background removal for this exact supplied LinkTag logo PNG. Preserve the original black ink shapes precisely: the complete continuous slanted oval contour with its original tilt, thickness changes and aspect ratio, the exact custom LINKTAG lettering at the same positions, and both distinct four-point stars. Keep the original composition's very wide approximately 2.33:1 aspect and proportions, without stretching. Keep the oval complete with a very small transparent safety margin so nothing clips. Convert the light background to genuine zero-alpha transparency both outside AND inside the oval, including all gaps and letter counters. Keep the original black artwork as smooth black with clean anti-aliased alpha edges and no white fringe. Treat this as a background-only alpha cutout of an approved logo. No reinterpretation, tracing variation, lettering redesign, repositioning, crop that cuts into the oval, border change, shadow, or new marks. Output just the logo on real transparent PNG alpha, including transparency between every black element.
 
-The selected transparent cutout was created using the built-in ImageGen tool, referencing the user-supplied JPEG and setting `transparent_background: true`. The output was trimmed and encoded for the app, and resized for favicon formats. The first attempted cutout was discarded.
+## Earlier artwork and browser icons
 
-Prompt: Remove the black background from this logo, leaving only the exact original white LINKTAGPRO letters, white oval outline, and white star. Make every original black area fully transparent, including ALL the generous black gaps separating the letters, the holes inside A/P/R/O, and the space between the letters and oval outline. Preserve the lettering and outline exactly as the original. Do not fill or merge the letter gaps. Do not redraw, enlarge, distress, or distort the logo. No texture, no noise, no glow, no shadow. Keep the original image dimensions and position of the logo, with transparent pixels instead of the black background. Clean white opaque original logo artwork on genuine transparent alpha background.
+The earlier Linktag Pro mark came from the supplied JPEG `865699008_29160468626881282_1104724023584033359_n.jpg`. ImageGen removed the black backing to produce a transparent white cutout. The cutout and its contrast proof remain in [`public/images/brand/`](../public/images/brand/). The adaptive [SVG icon](../src/app/icon.svg) and [ICO fallback](../src/app/favicon.ico) also come from that earlier artwork.

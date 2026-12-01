@@ -1,5 +1,6 @@
 import demo from "./demo.json";
 import { templates, type TemplateDefinition } from "./templates";
+import { ownedProfiles } from "./workspace";
 
 export type DirectoryProfile = {
   slug: string;
@@ -18,7 +19,7 @@ const profileSlugs: Record<string, string> = {
   business: "goodkind-studio",
 };
 
-export const directory: readonly DirectoryProfile[] = templates.map(template => {
+export const directory: readonly DirectoryProfile[] = templates.filter(template => template.origin === "builtin").map(template => {
   const slug = profileSlugs[template.slug];
   if (!slug) throw new Error(`Missing public profile slug for ${template.slug}`);
   return { slug, template };
@@ -26,6 +27,10 @@ export const directory: readonly DirectoryProfile[] = templates.map(template => 
 
 export function getPublicProfile(slug: string) {
   return directory.find(profile => profile.slug === slug);
+}
+
+export function isSeededPublicSlug(slug: string) {
+  return ownedProfiles.some(profile => profile.slug === slug) || Boolean(getPublicProfile(slug));
 }
 
 const current = getPublicProfile(demo.currentProfileSlug);
@@ -37,7 +42,9 @@ export function publicProfileUrl(path: string) {
   return new URL(path, demo.canonicalOrigin).href;
 }
 
-export const qrAssets = {
-  svg: `/qr/${demo.currentProfileSlug}.svg`,
-  png: `/qr/${demo.currentProfileSlug}.png`,
-};
+function bundledQr(slug: string) {
+  return { svg: `/qr/${slug}.svg`, png: `/qr/${slug}.png` };
+}
+
+export const qrAssets = bundledQr(demo.currentProfileSlug);
+export const doomQrAssets = bundledQr(demo.doomProfileSlug);

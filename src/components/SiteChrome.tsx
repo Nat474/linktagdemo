@@ -4,16 +4,18 @@ import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
 import ThemeToggle from "./ThemeToggle";
 import BrandLogo from "./BrandLogo";
 
-export function SiteHeader({ preview, gallery, showThemeToggle = true, children }: { preview?: boolean; gallery?: boolean; showThemeToggle?: boolean; children?: ReactNode }) {
+export function SiteHeader({ title, showThemeToggle = true, children }: { title: string; showThemeToggle?: boolean; children?: ReactNode }) {
   return (
-    <header className="site-header">
-      <Link href="/dashboard" className="wordmark" aria-label="Linktag Pro, go to dashboard">
-        <BrandLogo />
-      </Link>
-      <div className="header-actions">
-        <Link href="/templates" className={`header-template-link${gallery ? " is-current" : ""}`} aria-current={gallery ? "page" : undefined}>
-          {preview && <ArrowLeftIcon size={16} />}{preview ? "Back to templates" : "Templates"}
+    <header className="site-header template-preview-header linktag-action-bar" aria-label={`${title} template preview`}>
+      <div className="template-preview-brand">
+        <Link href="/templates" className="header-template-link">
+          <ArrowLeftIcon size={16} aria-hidden="true" /> Back to templates
         </Link>
+        <Link href="/dashboard" className="wordmark" aria-label="LinkTag, go to Home">
+          <BrandLogo />
+        </Link>
+      </div>
+      <div className="header-actions">
         {showThemeToggle && <ThemeToggle />}
         {children}
       </div>

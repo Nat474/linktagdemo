@@ -20,7 +20,7 @@ export default function ProfilePage({ profile, mode = "template", publicPath }: 
   return (
     <div className={`linktag-page${mode === "template" ? " template-preview-page" : " public-profile-page"}`}>
       <a className="skip-link" href="#profile">Skip to profile</a>
-      <ProfileHeader mode={mode} title="Portfolio" identity={profile} publicPath={publicPath} />
+      <ProfileHeader mode={mode} title="Portfolio" templateSlug="portfolio" identity={profile} publicPath={publicPath} />
 
       <main id="profile" className="profile-layout" tabIndex={-1}>
         <aside className="identity-column" aria-label={`About ${profile.name}`}>
