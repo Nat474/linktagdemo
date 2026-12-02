@@ -109,8 +109,8 @@ function PageSection({ section, definition, renderer, embedded }: {
     return (
       <header className="draft-paper-section draft-paper-hero" data-slot="heading" style={style}>
         <div>
-          {renderer === "campus-notes" && <p className="draft-notebook-caption">THE NOTEBOOK OF</p>}
-          <Heading>{renderer === "campus-notes" ? `Hi, I’m ${name}.` : name}</Heading>
+          {renderer === "campus-notes" && <p className="draft-notebook-caption">Campus Notes</p>}
+          <Heading>{name}</Heading>
           {role && <p className="draft-paper-subtitle">{role}</p>}
         </div>
         {renderer === "campus-notes" && <span className="draft-campus-mark" aria-hidden="true"><AsteriskSimpleIcon size={34} weight="light" /></span>}
@@ -148,8 +148,10 @@ function PageSection({ section, definition, renderer, embedded }: {
 }
 
 function hasContent(values: Record<string, string>, fields: readonly DraftField[]) {
-  if (fields.some(field => field.kind === "image") && fields.every(field => ["image", "alt", "caption"].includes(field.key))) return Boolean(values.image);
-  return fields.some(field => field.kind === "url" ? publicLinkHref(values[field.key] ?? "") : Boolean(values[field.key]?.trim()));
+  return fields.some(field => {
+    if (field.key === "alt" || field.key === "caption") return false;
+    return field.kind === "url" ? publicLinkHref(values[field.key] ?? "") : Boolean(values[field.key]?.trim());
+  });
 }
 
 function PageValues({ values, fields }: { values: Record<string, string>; fields: readonly DraftField[] }) {

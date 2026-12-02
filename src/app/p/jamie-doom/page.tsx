@@ -19,8 +19,34 @@ const identity: DemoIdentity = {
 };
 
 const reading = [
-  { title: "Books of Doom", note: "I’m rereading this one first. Doom telling his own origin story is exactly as dramatic as I want it to be." },
-  { title: "Secret Wars (2015)", note: "Back on the nightstand. I know how it ends and I still can’t put it down." },
+  {
+    title: "Books of Doom",
+    year: "2005–06",
+    creators: "Ed Brubaker & Pablo Raimondi",
+    premise: "Victor tells his own origin, from his childhood in Latveria to the man behind the mask.",
+    note: "I keep underlining the parts where Victor makes a choice sound like something that was done to him.",
+  },
+  {
+    title: "Triumph and Torment",
+    year: "1989",
+    creators: "Roger Stern & Mike Mignola",
+    premise: "Doom enlists Doctor Strange to help free his mother’s soul from Mephisto.",
+    note: "The one I hand to friends who think the armor is the whole thing. Watch what Victor does when he has to ask for help.",
+  },
+  {
+    title: "Secret Wars",
+    year: "2015–16",
+    creators: "Jonathan Hickman & Esad Ribić",
+    premise: "The last incursion gives way to Battleworld, a patchwork reality ruled by God Emperor Doom.",
+    note: "I went back for the map and stayed for the Reed scenes. Victor can remake reality and he still can’t let that rivalry go.",
+  },
+  {
+    title: "One World Under Doom",
+    year: "2025",
+    creators: "Ryan North & R.B. Silva",
+    premise: "As Sorcerer Supreme, Doom takes over the world’s broadcasts and declares himself emperor.",
+    note: "The part I keep thinking about is how many people are willing to hear him out.",
+  },
 ];
 
 export const metadata: Metadata = {
@@ -35,38 +61,70 @@ export default function JamieDoom() {
     <a className="skip-link" href="#doom-notebook">Skip to profile</a>
     <ProfileHeader mode="public" title={identity.name} identity={identity} publicPath={publicPath} fixedPalette />
     <main className={styles.main} id="doom-notebook" tabIndex={-1}>
+      <div className={styles.archiveLine}>
+        <span>Jamie Park’s comics notebook</span>
+        <span>Marvel Comics · Latveria</span>
+      </div>
       <section className={styles.cover} aria-labelledby="doom-title">
         <div className={styles.intro}>
-          <p className={styles.byline}>Jamie Park’s Doctor Doom fan notebook</p>
           <h1 id="doom-title">Doom <span>Files</span></h1>
-          <p>I drew Doom’s mask in the margin of a studio notebook. Now I’m rereading the comics, saving metal swatches, and counting down to <em>Avengers: Doomsday</em>.</p>
+          <p>Victor von Doom rules Latveria, builds Doombots, studies sorcery, and still finds time to be furious at Reed Richards. I started this notebook with a sketch of his mask. Now the margins are full of reading notes.</p>
+        </div>
+        <figure className={`${styles.art} ${styles.heroArt}`}>
+          <Image src="/images/doom-files/cover.webp" width={1120} height={840} sizes="(max-width: 720px) 90vw, (max-width: 1160px) 54vw, 630px" alt="A riveted silver faceplate displayed beside deep green fabric in a dim stone workshop" preload />
+          <figcaption><span>Workshop study · The mask</span><span>AI-generated fan art</span></figcaption>
+        </figure>
+        <nav className={styles.contents} aria-label="In this archive">
+          <a href="#reading-notes">Reading notes <span aria-hidden="true">↓</span></a>
+          <a href="#armor-studies">Armor studies <span aria-hidden="true">↓</span></a>
+          <a href="#watch-notes">Doomsday watch notes <span aria-hidden="true">↓</span></a>
+        </nav>
+      </section>
+
+      <section className={styles.spread} id="reading-notes" aria-labelledby="doom-reading">
+        <h2 id="doom-reading">Reading notes</h2>
+        <ul className={styles.reading}>
+          {reading.map(item => <li key={item.title}>
+            <div>
+              <p className={styles.indexText}>{item.year}</p>
+              <h3><cite>{item.title}</cite></h3>
+              <p className={styles.creators}>{item.creators}</p>
+            </div>
+            <div>
+              <p>{item.premise}</p>
+              <p className={styles.annotation}>{item.note}</p>
+            </div>
+          </li>)}
+        </ul>
+      </section>
+
+      <section className={`${styles.spread} ${styles.armor}`} id="armor-studies" aria-labelledby="doom-armor">
+        <div>
+          <h2 id="doom-armor">Armor studies</h2>
+          <p>On my first sketch I shaded every rivet, and the whole thing went flat. Now I start with the heavy brow and narrow eye slits. If I can still read them when I squint, I know the silhouette works.</p>
+          <p>I’m saving brushed-metal swatches for the next pass. The dull steel next to the green cloth is the part I want to get right on my keychain.</p>
         </div>
         <figure className={styles.art}>
-          <Image
-            src={doomProfile.art}
-            width={1448}
-            height={1086}
-            sizes="(max-width: 720px) calc(100vw - 32px), (max-width: 1160px) 56vw, 620px"
-            alt="An open sketchbook with pencil studies of riveted steel, beside green paper and metal offcuts"
-            preload
-          />
-          <figcaption>From my sketchbook · Armor texture studies</figcaption>
+          <Image src="/images/discovery/jamie-doom-notebook.webp" width={1448} height={1086} sizes="(max-width: 720px) 90vw, 560px" alt="An open sketchbook with pencil studies of riveted steel, beside green paper and metal offcuts" />
+          <figcaption>From Jamie’s sketchbook · Rivets and metal finishes</figcaption>
         </figure>
       </section>
 
-      <div className={styles.notes}>
-        <section className={styles.reading} aria-labelledby="doom-reading">
-          <h2 id="doom-reading">On my reread pile</h2>
+      <section className={`${styles.spread} ${styles.watch}`} id="watch-notes" aria-labelledby="doom-watch">
+        <div className={styles.watchCopy}>
+          <h2 id="doom-watch">Doomsday watch notes</h2>
+          <p>Two things I’m looking for in <em>Avengers: Doomsday</em>.</p>
           <ul>
-            {reading.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.note}</p></li>)}
+            <li>How much can the mask say when all we can see are his eyes?</li>
+            <li>When Doom runs out of room to engineer a way out, does he turn to sorcery?</li>
           </ul>
-        </section>
-        <section className={styles.plans} aria-labelledby="doom-plans">
-          <h2 id="doom-plans">Before opening night</h2>
-          <p>I’m making a green-and-silver keychain with this page on the back. If you got here by scanning it, the experiment worked.</p>
-          <a className={styles.filmLink} href="https://thewaltdisneycompany.com/news/marvel-studios-comic-con-2026/">Doomsday film news <span aria-hidden="true">↗</span></a>
-        </section>
-      </div>
+          <a className={styles.filmLink} href="https://thewaltdisneycompany.com/news/marvel-studios-comic-con-2026/">Disney’s Doomsday coverage <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure className={styles.art}>
+          <Image src="/images/doom-files/latveria.webp" width={1200} height={675} sizes="(max-width: 720px) 90vw, 650px" alt="A stone fortress above a misty mountain village after a rainstorm" />
+          <figcaption><span>An imagined Latveria</span><span>AI-generated fan art</span></figcaption>
+        </figure>
+      </section>
 
       <section className={styles.print} aria-labelledby="doom-qr-heading">
         <div>

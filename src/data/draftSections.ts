@@ -50,9 +50,9 @@ const education = section("education", "Education", [
 
 const specialSections: Record<TemplateRenderer, readonly SectionDefinition[]> = {
   "campus-notes": [
+    section("projects", "Selected work", [...projects.fields, ...imageFields], "list"),
     education,
     section("learning", "Learning notes", [field("title", "Note title"), field("text", "What you’re learning", "paragraph")], "list"),
-    projects,
   ],
   stack: [
     section("projects", "Projects", [

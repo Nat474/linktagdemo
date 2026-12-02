@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { draftEditorHref, draftLimits } from "@/data/drafts";
@@ -9,7 +9,7 @@ import { ownedProfiles } from "@/data/workspace";
 import { profileShareHref } from "@/lib/profileShare";
 import { updateWorkspace, useWorkspace } from "./workspaceState";
 
-export default function Profiles({ campusPreview }: { campusPreview: ReactNode }) {
+export default function Profiles() {
   const { drafts, deleted, persistence, tags } = useWorkspace();
   const [renaming, setRenaming] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
@@ -108,7 +108,7 @@ export default function Profiles({ campusPreview }: { campusPreview: ReactNode }
             const tagCount = tags.filter(tag => tag.profile_id === profile.slug).length;
             return <article key={profile.slug} className="demo-panel workspace-panel">
               <div className="identity-banner" aria-hidden="true">
-                {profile.art ? <Image src={profile.art} alt="" fill sizes="(max-width: 520px) 100vw, 40vw" /> : campusPreview}
+                <Image src={profile.art} alt="" fill sizes="(max-width: 520px) 100vw, 40vw" />
               </div>
               <div className="workspace-row"><h3>{profile.name}</h3>{profile.unlisted && <span className="demo-chip">Unlisted</span>}</div>
               <p>{profile.description}</p>

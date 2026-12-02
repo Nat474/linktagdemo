@@ -71,7 +71,7 @@ export type TemplateDefinition = {
 };
 
 const builtInTemplates: readonly Omit<TemplateDefinition, "origin" | "creator">[] = [
-  { slug: "campus-notes", renderer: "campus-notes", title: "Campus Notes", category: "Student", audienceTags: ["Student", "University"], styleLabel: "Notebook · Cream & cobalt", description: "A bright little notebook for your studies, projects, and whatever comes next.", identity: campus },
+  { slug: "campus-notes", renderer: "campus-notes", title: "Campus Notes", category: "Student", audienceTags: ["Student", "University"], styleLabel: "Sketchbook · Cream & cobalt", description: "A sketchbook portfolio for showing your projects, process photos, and what you’re learning.", identity: campus },
   { slug: "stack", renderer: "stack", title: "Stack", category: "Portfolio", audienceTags: ["Portfolio", "Developer"], styleLabel: "Technical · Graphite & mint", description: "Good code deserves a good introduction. A focused home for the things you build.", identity: developer },
   { slug: "aperture", renderer: "aperture", title: "Aperture", category: "Portfolio", audienceTags: ["Portfolio", "Photographer"], styleLabel: "Editorial · Ivory & charcoal", description: "Let the pictures lead. An editorial canvas for your eye and your point of view.", identity: photographer },
   { slug: "sunday-cafe", renderer: "sunday-cafe", title: "Sunday Café", category: "Business", audienceTags: ["Business", "Café"], styleLabel: "Neighborhood · Cream & terracotta", description: "A warm welcome before the first visit. Your menu, your story, your corner of the world.", identity: cafe },

@@ -1,72 +1,71 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import Image from "next/image";
 import { AsteriskSimpleIcon } from "@phosphor-icons/react/dist/ssr/AsteriskSimple";
 import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { campus } from "@/data/designs";
 
 export default function CampusNotesDesign({ compact = false }: { compact?: boolean }) {
   const Heading = compact ? "h3" : "h1";
+  const SectionHeading = compact ? "h4" : "h2";
+  const ProjectHeading = compact ? "h5" : "h3";
 
   return (
     <div className={`signature-design${compact ? " signature-mini" : ""}`} data-design="campus-notes">
       <div className="signature-content">
         <div className="campus-sheet">
-          <div className="campus-topline"><span>THE NOTEBOOK OF</span><span>Always a work in progress.</span></div>
+          <div className="campus-topline"><span>Campus Notes</span><span>{campus.degree} · {campus.years}</span></div>
           <div className="campus-hero">
             <div>
-              <p className="signature-kicker">Design student. Curious human.</p>
-              <Heading className="signature-name">Hi, I’m Jamie<span className="campus-period">.</span></Heading>
+              <Heading className="signature-name">Jamie Park<span className="campus-period">.</span></Heading>
               <p className="campus-intro">{campus.bio}</p>
-              <span className="campus-location"><MapPinIcon size={15} />{campus.location}</span>
+              <span className="campus-location"><MapPinIcon size={15} aria-hidden="true" />{campus.location}</span>
             </div>
-            <div className="campus-sticker"><AsteriskSimpleIcon size={43} weight="light" /><span>Learning<br />as I go.</span></div>
+            <div className="campus-sticker" aria-hidden="true"><AsteriskSimpleIcon size={50} weight="light" /></div>
           </div>
-          <CampusSampleSections compact={compact} />
+          <section className="campus-projects" aria-label="Selected work">
+            <SectionHeading>Selected work</SectionHeading>
+            {campus.projects.map(project => (
+              <article className="campus-project" key={project.title}>
+                <Image src={project.image} alt={compact ? "" : project.alt} width={1000} height={750} sizes={compact ? "330px" : "(max-width: 700px) 90vw, (max-width: 1200px) 45vw, 520px"} />
+                <p className="campus-project-category">{project.category}</p>
+                <ProjectHeading>{project.title}</ProjectHeading>
+                {!compact && <><p>{project.text}</p><p className="campus-project-note">{project.note}</p></>}
+              </article>
+            ))}
+          </section>
+          {!compact && <CampusLearning />}
         </div>
       </div>
     </div>
   );
 }
 
-function CampusSampleSections({ compact }: { compact: boolean }) {
+function CampusLearning() {
   return (
     <>
       <div className="campus-columns">
         <section className="campus-learning">
-          <h2>Currently learning</h2>
+          <h2>Education</h2>
           <h3>{campus.school}</h3>
-          <p>{campus.degree}<br />Class of 2028</p>
+          <p>{campus.degree}<br />{campus.years}</p>
+          <h3 className="campus-toolkit-label">Things in my toolkit</h3>
+          <div className="campus-skills">{campus.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
+        </section>
+        <section className="campus-learning">
+          <h2>Learning notes</h2>
           <div className="campus-timeline">
             {campus.timeline.map(item => (
               <div key={item.year}>
                 <span>{item.year}</span>
-                <div><h4>{item.title}</h4><p>{item.text}</p></div>
+                <div><h3>{item.title}</h3><p>{item.text}</p></div>
               </div>
             ))}
           </div>
-          <h3 className="campus-toolkit-label">Things in my toolkit</h3>
-          <div className="campus-skills">{campus.skills.map(skill => <span key={skill}>{skill}</span>)}</div>
-        </section>
-        <section className="campus-projects">
-          <h2>Pages from my practice</h2>
-          {campus.projects.map(project => (
-            <article className="campus-project" key={project.number}>
-              <div className={`campus-project-art campus-project-${project.number}`}>
-                <span>{project.number}</span>
-                <strong>{project.title === "The Common Table" ? <>THE<br />COMMON<br />TABLE</> : <>small<br /><i>steps.</i></>}</strong>
-                <AsteriskSimpleIcon size={37} weight="light" />
-              </div>
-              <p>{project.category}</p>
-              <h3>{project.title}</h3>
-              {!compact && <p>{project.text}</p>}
-            </article>
-          ))}
         </section>
       </div>
       <div className="campus-bottom">
         <span>{campus.availability}</span>
-        <span className="signature-action" aria-disabled="true">Let’s make something<ArrowUpRightIcon size={19} /></span>
+        <span>{campus.email}</span>
       </div>
-      {!compact && <p className="signature-email">{campus.email}</p>}
     </>
   );
 }

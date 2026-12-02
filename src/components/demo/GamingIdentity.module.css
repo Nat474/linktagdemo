@@ -1,0 +1,72 @@
+.journal {
+  container: gaming-journal / inline-size;
+  --journal-ink: #f2edf6;
+  --journal-accent: #daf596;
+  --journal-muted: #c8bcd8;
+  --journal-rule: #6d5d80;
+  color: var(--journal-ink);
+  background: #201a29;
+}
+
+.journal :is(h1,h2,h3,p,figure) { margin: 0; }
+.journal img { display: block; width: 100%; height: auto; }
+.journal p { max-width: 58ch; line-height: 1.6; }
+
+.cover, .section { padding: clamp(20px, 5cqw, 56px); }
+
+.cover, .log, .devlog {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(16px, 4cqw, 46px);
+  align-items: center;
+}
+
+.cover { background: #292133; }
+.journal .title {
+  margin-block: 12px 18px;
+  color: var(--journal-accent);
+  font: 700 clamp(2.5rem, 9.6cqw, 6.5rem)/.87 var(--font-grotesk), sans-serif;
+  letter-spacing: -.075em;
+}
+.title span { display: block; }
+.cover p:last-child { max-width: 38ch; font-size: clamp(1rem, 2cqw, 1.15rem); }
+.journal .handheld { aspect-ratio: 4 / 3; object-fit: cover; }
+.journal img { border: 1px solid var(--journal-rule); }
+
+.label {
+  display: block;
+  color: var(--journal-muted);
+  font: 500 .76rem/1.45 ui-monospace, Consolas, monospace;
+  letter-spacing: .04em;
+}
+
+.section { border-top: 1px solid var(--journal-rule); }
+.section > :is(h2, h3), .devlog :is(h2,h3) {
+  color: var(--journal-accent);
+  font: 650 clamp(1.75rem, 5cqw, 3.5rem)/1 var(--font-grotesk), sans-serif;
+  letter-spacing: -.045em;
+}
+.rotation { margin: 20px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--journal-rule); }
+.rotation li {
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+  gap: 6px clamp(16px, 5cqw, 58px);
+  align-items: start;
+  border-top: 1px solid var(--journal-rule);
+  padding-block: 12px;
+}
+.rotation strong { font-size: 1.12rem; }
+.log { align-items: start; background: #322743; }
+.log .label { margin-bottom: 8px; }
+.devlog h2 + p, .devlog h3 + p { margin-top: 14px; }
+.devlog img { image-rendering: pixelated; }
+.devlog figcaption { margin-top: 8px; }
+
+@container gaming-journal (max-width: 640px) {
+  .cover, .log, .devlog { grid-template-columns: minmax(0, 1fr); }
+  .title span { display: inline; }
+}
+
+@container gaming-journal (max-width: 440px) {
+  .rotation li { grid-template-columns: minmax(0, 1fr); }
+}

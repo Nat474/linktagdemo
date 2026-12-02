@@ -6,8 +6,6 @@ import WorkspaceUnavailable from "@/components/demo/WorkspaceUnavailable";
 import { getSession } from "@/lib/supabase/server";
 import { ownerWorkspace } from "@/lib/workspaceServer";
 import Profiles from "@/components/demo/Profiles";
-import TemplateThumbnail from "@/components/TemplateThumbnail";
-import { currentProfile } from "@/data/directory";
 import { getTemplate } from "@/data/templates";
 
 export const metadata = { title: "My profiles · LinkTag" };
@@ -34,7 +32,7 @@ export default async function MyProfiles({ searchParams }: { searchParams: Promi
       {session ? workspace
         ? <CloudProfiles publications={workspace.publications} initial={workspace.profiles} tags={workspace.tags} owner={session.id} signOutFailed={status === "sign-out-failed"} />
         : <WorkspaceUnavailable />
-        : <Profiles campusPreview={<TemplateThumbnail template={currentProfile.template} />} />}
+        : <Profiles />}
     </AppShell>
   );
 }

@@ -7,7 +7,7 @@ export function isSignatureDesign(value: string): value is SignatureDesign {
 
 export const campus = {
   name: "Jamie Park", initials: "JP", role: "Design student & curious human", location: "Brooklyn, New York",
-  bio: "Collecting ideas. Connecting dots. Making things that make a little difference.",
+  bio: "I study communication design and make small things to see how people use them. Here’s what’s on my desk right now.",
   availability: "Open to summer internships", email: "jamie@jamiepark.example",
   school: "Northline School of Design", degree: "BFA, Communication Design", years: "2024–2028",
   skills: ["Visual storytelling", "Figma", "Prototyping", "A little HTML & CSS"],
@@ -16,8 +16,18 @@ export const campus = {
     { year: "2024", title: "A new chapter", text: "Started my BFA with a sketchbook, too many questions, and a love of typography." },
   ],
   projects: [
-    { number: "01", title: "The Common Table", category: "Community · Editorial", text: "A neighborhood cookbook about the stories we share over dinner." },
-    { number: "02", title: "Small Steps", category: "Digital · Interaction", text: "A gentler habit tracker for finding your own kind of progress." },
+    {
+      title: "The Common Table", category: "Community · Editorial",
+      text: "A neighborhood cookbook about the stories people tell over dinner. I printed a folded proof in two colors to see how it would feel at the table.",
+      note: "I moved the ingredients out of the gutter after a friend tried to read the recipe with flour on both hands.",
+      image: "/images/campus-notes/table.webp", alt: "A cream and cobalt cookbook proof, pencil marks, and paper scraps on a studio desk",
+    },
+    {
+      title: "Small Steps", category: "Digital · Interaction",
+      text: "A habit tracker sketched on paper before I opened Figma. I asked friends to try logging a habit and then picking up again after a missed day.",
+      note: "I dropped the streak counter. A small mark for showing up felt better than a number that resets.",
+      image: "/images/campus-notes/steps.webp", alt: "Hand-cut paper phone prototypes with penciled progress circles and a yellow-green tab",
+    },
   ],
 };
 

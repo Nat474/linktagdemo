@@ -107,7 +107,6 @@
 .workspace-panel p, .workspace-stack > section > p { color: var(--muted); overflow-wrap: anywhere; }
 .identity-banner { position: relative; isolation: isolate; aspect-ratio: 3 / 1; min-height: 115px; overflow: hidden; border-radius: 12px; margin-bottom: 4px; background: var(--surface-muted); }
 .identity-banner > img { object-fit: cover; object-position: center 52%; }
-.identity-banner > :is(.signature-thumbnail, .template-stage) { width: 100%; height: 100%; }
 .workspace-stack { display: grid; gap: 18px; }
 .workspace-stack > section > h2 { font-size: 23px; margin-bottom: 8px; }
 .workspace-grid { display: grid; gap: 16px; }
@@ -140,7 +139,6 @@
 .editor-canvas { width: 100%; margin: auto; min-height: 280px; max-height: 680px; overflow: auto; background: var(--surface); border-radius: 9px; }
 .editor-canvas.mobile { max-width: 390px; }
 .editor-canvas .template-stage { height: auto; min-height: 350px; padding-bottom: 20px; }
-.editor-canvas .gaming-identity { width: 100%; margin: 0; border-radius: 0; }
 .editor-note { margin-top: 14px; color: var(--muted); }
 .draft-editor-layout {
   display: grid;
@@ -186,12 +184,6 @@
 }
 
 .public-url-link { overflow-wrap: anywhere; }
-.gaming-identity { display: grid; gap: 14px; width: min(94%, 760px); margin: 32px auto; padding: clamp(20px, 6vw, 66px); border-radius: 24px; background: #2e1d43; color: #f6e8ff; }
-.gaming-identity .gaming-title { color: #effc9a; font: 700 clamp(40px, 6vw, 82px)/.95 var(--font-grotesk), sans-serif; letter-spacing: -.075em; }
-.gaming-identity .gaming-title span { display: block; }
-.gaming-mark { width: 67px; display: grid; place-content: center; font-size: 34px; aspect-ratio: 1; border: 1px solid #ad8bca; border-radius: 16px; }
-.gaming-identity section { border-top: 1px solid #ad8bca; padding-top: 10px; }
-.gaming-identity section h2 { font-size: 19px; font-weight: 650; }
 .shop-feature { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 10px; padding: clamp(18px, 4vw, 42px); background: #294036; color: #fff; border-radius: 24px; --focus: #d8efdf; }
 .shop-feature h2 { font: 700 clamp(29px, 4.8vw, 52px)/1 var(--font-grotesk), sans-serif; letter-spacing: -.045em; line-height: 1; margin-bottom: 10px; }
 .shop-feature .demo-button { margin-top: 13px; }
@@ -629,6 +621,7 @@
   background: #f4f4f5;
 }
 [data-theme="dark"] .signature-page .signature-chrome { background: #18181b; }
+[data-theme="dark"] .signature-page[data-design="campus-notes"] .site-footer { color: #c9c7ce; border-color: #55535d; }
 .linktag-action-bar .public-header-brand,
 .linktag-action-bar .template-preview-brand {
   display: flex;
@@ -827,11 +820,18 @@
   padding-left: clamp(14px, 3cqw, 30px);
   border-left: 1px solid #c68876;
 }
+.draft-page[data-design="campus-notes"] .draft-paper-hero :is(h1,h2),
+.draft-page[data-design="campus-notes"] [data-slot="projects"] > :is(h2,h3) {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 400;
+}
+.draft-page[data-design="campus-notes"] [data-slot="projects"] .draft-paper-item { border-radius: 0; }
 .draft-notebook-caption {
   margin-bottom: 15px;
   color: var(--draft-link, inherit);
   font-size: .6875rem;
   letter-spacing: .08em;
+  text-transform: uppercase;
 }
 .draft-campus-mark {
   display: grid;
@@ -914,7 +914,7 @@
     grid-row: 1 / span 2;
     border: 0;
   }
-  .draft-page[data-mode="follow"][data-design="campus-notes"] :is([data-slot="education"],[data-slot="projects"]) { grid-column: auto; }
+  .draft-page[data-mode="follow"][data-design="campus-notes"] :is([data-slot="education"],[data-slot="learning"]) { grid-column: auto; }
   .draft-page[data-mode="follow"][data-design="sunday-cafe"] :is([data-slot="address"],[data-slot="hours"]) { grid-column: auto; }
   .draft-page[data-mode="follow"] :is([data-slot="gallery"],[data-slot="programs"],[data-slot="menu"],[data-slot="projects"]) .draft-paper-rows {
     grid-template-columns: repeat(2, minmax(0, 1fr));

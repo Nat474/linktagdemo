@@ -4,8 +4,8 @@ export const doomProfile = {
   slug: demo.doomProfileSlug,
   name: "Jamie Park’s Doom Files",
   templateSlug: null,
-  description: "Doctor Doom rereads, armor studies, and Jamie’s plans for Doomsday opening night.",
-  art: "/images/discovery/jamie-doom-notebook.webp",
+  description: "Jamie’s Doctor Doom reading notes, armor studies, and questions for Doomsday.",
+  art: "/images/doom-files/cover-card.webp",
   unlisted: true,
 } as const;
 
@@ -19,7 +19,7 @@ export const glossClubProfile = {
 } as const;
 
 export const ownedProfiles = [
-  { slug: demo.currentProfileSlug, name: "Campus Notes", templateSlug: "campus-notes", description: "Design school, works in progress, and campus life.", art: null, unlisted: false },
+  { slug: demo.currentProfileSlug, name: "Campus Notes", templateSlug: "campus-notes", description: "Jamie’s design projects, studio experiments, and notes from the first draft.", art: "/images/campus-notes/table-card.webp", unlisted: false },
   { slug: "jamie-after-dark", name: "Jamie After Dark", templateSlug: "after-hours", description: "Co-op nights, cozy games, and a growing collection of pixel art.", art: "/images/discovery/after-dark.webp", unlisted: false },
   doomProfile,
   glossClubProfile,
