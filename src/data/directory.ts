@@ -37,7 +37,6 @@ const current = getPublicProfile(demo.currentProfileSlug);
 if (!current) throw new Error("Demo account is missing from the profile directory");
 export const currentProfile = current;
 export const otherProfiles = directory.filter(profile => profile.slug !== currentProfile.slug);
-export const currentProfilePath = `/p/${currentProfile.slug}`;
 export function publicProfileUrl(path: string) {
   return new URL(path, demo.canonicalOrigin).href;
 }

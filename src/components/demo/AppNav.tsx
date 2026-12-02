@@ -18,14 +18,14 @@ const links = [
   { href: "/dashboard/profile", label: "My Profiles", short: "Profiles", icon: UserCircleIcon },
 ];
 
-export function ProfileDropdown({ publicProfilePath, mobile = false, accountEmail }: { publicProfilePath: string; mobile?: boolean; accountEmail?: string }) {
+export function ProfileDropdown({ mobile = false, accountEmail }: { mobile?: boolean; accountEmail?: string }) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const groups = [
     [
-      ...(accountEmail ? [] : [{ href: publicProfilePath, label: "View public profile" }]),
+      { href: "/dashboard/guide", label: "Guide" },
       { href: "/dashboard/keychain", label: "Keychains" },
       { href: "/shop", label: "Shop" },
       { href: "/dashboard/plans", label: "Plans" },
@@ -72,7 +72,7 @@ export function ProfileDropdown({ publicProfilePath, mobile = false, accountEmai
   );
 }
 
-export default function AppNav({ mobile = false, publicProfilePath = "", accountEmail }: { mobile?: boolean; publicProfilePath?: string; accountEmail?: string }) {
+export default function AppNav({ mobile = false, accountEmail }: { mobile?: boolean; accountEmail?: string }) {
   const pathname = usePathname();
 
   return (
@@ -82,7 +82,7 @@ export default function AppNav({ mobile = false, publicProfilePath = "", account
           || (href === "/dashboard/profile" && pathname === "/dashboard/editor");
         return <Link href={href} key={href} aria-current={active ? "page" : undefined} aria-label={label}><Icon size={20} weight={active ? "fill" : "regular"} aria-hidden="true" /><span>{mobile ? short : label}</span></Link>;
       })}
-      {mobile && <ProfileDropdown mobile publicProfilePath={publicProfilePath} accountEmail={accountEmail} />}
+      {mobile && <ProfileDropdown mobile accountEmail={accountEmail} />}
     </nav>
   );
 }
