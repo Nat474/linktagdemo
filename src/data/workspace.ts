@@ -9,10 +9,20 @@ export const doomProfile = {
   unlisted: true,
 } as const;
 
+export const glossClubProfile = {
+  slug: "jamie-gloss-club",
+  name: "Jamie Park’s Gloss Club",
+  templateSlug: null,
+  description: "Jamie’s 2000s style zine with outfit notes, butterfly clips, and a flip phone full of charms.",
+  art: "/images/gloss-club/cover-card.webp",
+  unlisted: false,
+} as const;
+
 export const ownedProfiles = [
   { slug: demo.currentProfileSlug, name: "Campus Notes", templateSlug: "campus-notes", description: "Design school, works in progress, and campus life.", art: null, unlisted: false },
   { slug: "jamie-after-dark", name: "Jamie After Dark", templateSlug: "after-hours", description: "Co-op nights, cozy games, and a growing collection of pixel art.", art: "/images/discovery/after-dark.webp", unlisted: false },
   doomProfile,
+  glossClubProfile,
 ] as const;
 
 export const materials = [
