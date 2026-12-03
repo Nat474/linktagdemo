@@ -2,16 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
-import { SparkleIcon } from "@phosphor-icons/react/dist/ssr/Sparkle";
 import TemplatePreviewCard from "@/components/TemplatePreviewCard";
 import TemplateThumbnail from "@/components/TemplateThumbnail";
 import AppShell from "@/components/demo/AppShell";
 import { getTemplate } from "@/data/templates";
+import { afterDarkProfile, campusProfile } from "@/data/workspace";
 
 export const metadata = { title: "Home · LinkTag", description: "Explore personal pages and find a template to make your own." };
 
-const featuredArt = "/images/discovery/after-dark.webp";
 const featuredTemplates = ["campus-notes", "aperture"];
+const examples = [
+  { ...campusProfile, art: "/images/campus-notes/table.webp", label: "Design sketchbook" },
+  { ...afterDarkProfile, label: "Retro gaming journal" },
+];
 
 export default function Dashboard() {
   return (
@@ -22,30 +25,25 @@ export default function Dashboard() {
             One person.
             <span className="home-headline-line">
               More than one page.
-              <Image src={featuredArt} alt="" width={56} height={36} className="home-headline-art" />
             </span>
           </h1>
           <p>Make a page for your work, your hobbies, or whatever side of yourself you want to share.</p>
           <Link className="demo-button" href="/templates">Choose a template <ArrowRightIcon size={18} aria-hidden="true" /></Link>
         </div>
-        <Link className="home-spotlight" href="/p/jamie-after-dark">
-          <figure>
-            <div className="home-spotlight-art">
-              <Image
-                src={featuredArt}
-                alt=""
-                fill
-                sizes="(max-width: 767px) 100vw, (max-width: 1050px) 55vw, 620px"
-                fetchPriority="high"
-              />
-            </div>
-            <figcaption className="home-spotlight-credit">
-              <SparkleIcon className="home-spotlight-star" size={20} weight="fill" aria-hidden="true" />
-              <div><strong>Jamie After Dark</strong><span>A gaming page by Jamie Park</span></div>
-              <ArrowRightIcon size={19} aria-hidden="true" />
-            </figcaption>
-          </figure>
-        </Link>
+        <section className="home-examples" aria-labelledby="home-examples-heading">
+          <h2 id="home-examples-heading">Two pages by Jamie Park</h2>
+          <div className="home-examples-grid">
+            {examples.map(example => <Link className="home-spotlight" href={`/p/${example.slug}`} key={example.slug}>
+              <figure>
+                <div className="home-spotlight-art"><Image src={example.art} alt="" fill sizes="(max-width: 767px) 46vw, 26vw" /></div>
+                <figcaption className="home-spotlight-credit">
+                  <div><strong>{example.name}</strong><span>{example.label}</span></div>
+                  <ArrowRightIcon size={17} aria-hidden="true" />
+                </figcaption>
+              </figure>
+            </Link>)}
+          </div>
+        </section>
       </section>
 
       <section className="home-search-section" aria-labelledby="home-search-heading">

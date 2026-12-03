@@ -11,13 +11,13 @@ export default function ProfileSharePanel({ slug, name, editorHref }: { slug?: s
   return <section className="demo-panel workspace-panel profile-share-panel" aria-labelledby="profile-qr-heading">
     <h2 id="profile-qr-heading">Profile link & QR</h2>
     {slug && path ? <>
-      <p>This link and QR always open {name}.</p>
-      <Link className="text-link public-url-link" href={path} prefetch={false}>{publicProfileUrl(path)}</Link>
+      <p>Your profile QR always opens {name}. A keychain tag QR opens the page assigned to that tag.</p>
       <ProfileActions path={path} name={name} role="" copyOnly />
-      <div className="profile-qr-tools">
+      <Link className="text-link public-url-link" href={path} prefetch={false}>{publicProfileUrl(path)}</Link>
+      <div className="profile-qr-tools" id="profile-qr-downloads">
         <Image className="profile-share-qr" src={assets?.svg ?? `/api/qr/profile/${slug}?format=svg&preview=1`} alt={`QR code for ${name}`} width={148} height={148} loading="eager" unoptimized />
         <div className="profile-qr-downloads">
-          <p>Download QR</p>
+          <p>Download profile QR</p>
           <QrDownloads type="profile" value={slug} compact assets={assets} />
         </div>
       </div>

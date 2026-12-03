@@ -79,7 +79,7 @@ export default function Profiles() {
             ) : <>
               <div><strong>{draft.name}</strong><p>{getTemplate(draft.templateSlug)?.title} · {draft.mode === "creative" ? "Creative" : "Follow template"}</p></div>
               <div className="workspace-actions">
-                <Link className="demo-button secondary" href={draftEditorHref(draft)}>Open draft</Link>
+                <Link className="demo-button secondary" href={draftEditorHref(draft)}>Continue editing</Link>
                 <details className="draft-menu">
                   <summary className="demo-button secondary" aria-label={`Actions for ${draft.name}`}>Actions</summary>
                   <div>
@@ -110,12 +110,12 @@ export default function Profiles() {
               <div className="identity-banner" aria-hidden="true">
                 <Image src={profile.art} alt="" fill sizes="(max-width: 520px) 100vw, 40vw" />
               </div>
-              <div className="workspace-row"><h3>{profile.name}</h3>{profile.unlisted && <span className="demo-chip">Unlisted</span>}</div>
+              <div className="workspace-row"><h3>{profile.name}</h3><span className="demo-chip">{profile.unlisted ? "Unlisted" : "Published"}</span></div>
               <p>{profile.description}</p>
               <p>{tagCount} connected {tagCount === 1 ? "tag" : "tags"}</p>
               <div className="workspace-actions">
-                <Link className="demo-button" href={profileShareHref(profile.slug)} aria-label={`Share & tags for ${profile.name}`}>Share & tags</Link>
-                <Link className="demo-button secondary" href={`/p/${profile.slug}`}>Open public profile <span aria-hidden="true">↗</span></Link>
+                <Link className="demo-button" href={`/p/${profile.slug}`}>Open page <span aria-hidden="true">↗</span></Link>
+                <Link className="demo-button secondary" href={profileShareHref(profile.slug)} aria-label={`Share & tags for ${profile.name}`}>Share &amp; tags</Link>
               </div>
             </article>;
           })}

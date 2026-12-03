@@ -39,10 +39,11 @@ export default async function EditorPage({ searchParams }: Props) {
   if (!template) notFound();
   const identity = ownedProfiles.find(profile => profile.slug === query.profile && profile.templateSlug === template.slug);
   const gaming = identity?.slug === "jamie-after-dark";
+  const owner = query.draft ? (await getSession())?.id : undefined;
 
   return (
     <AppShell>
-      <EditorPreview draftId={query.draft} showLocalPreview={query.view === "preview"} templateSlug={template.slug} title={identity?.name ?? template.title} templateName={template.title}>
+      <EditorPreview draftId={query.draft} owner={owner} showLocalPreview={query.view === "preview"} templateSlug={template.slug} title={identity?.name ?? template.title} templateName={template.title}>
         {gaming ? <GamingIdentity asPreview /> : isSignatureDesign(template.renderer) ? <SignatureDesignContent design={template.renderer} /> : <TemplateThumbnail template={template} />}
       </EditorPreview>
     </AppShell>

@@ -2,13 +2,11 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { draftAssetIds, mapDraftAssets } from "@/data/draftAssets";
 import { draftEditorHref, type DemoDraft } from "@/data/drafts";
 import { getTemplate } from "@/data/templates";
 import { profileShareHref } from "@/lib/profileShare";
 import { cloudEditorHref, workspaceRequest, type CloudProfile, type CloudTag, type Publication } from "@/lib/workspaceContract";
-import { uploadCloudImage } from "./cloudMedia";
-import { readDraftImage } from "./draftMedia";
+import { importLocalDraft } from "./importLocalDraft";
 import { useWorkspace } from "./workspaceState";
 
 export default function CloudProfiles({ initial, publications, tags, owner, signOutFailed }: {
@@ -65,20 +63,7 @@ export default function CloudProfiles({ initial, publications, tags, owner, sign
 
   async function importDraft(localDraft: DemoDraft) {
     await perform(async () => {
-      const profile = await workspaceRequest<CloudProfile>({
-        op: "create", id: crypto.randomUUID(), template: localDraft.templateSlug, name: localDraft.name, importKey: localDraft.id,
-      });
-      let saved = profile;
-      if (profile.importPending) {
-        const assets = new Map<string, string>();
-        for (const source of draftAssetIds(localDraft)) {
-          const blob = await readDraftImage(source);
-          if (!blob) throw new Error("An image is missing from this browser. Open the local draft and re-add the image before retrying.");
-          assets.set(source, await uploadCloudImage(owner, profile.draft.id, blob));
-        }
-        const draft = mapDraftAssets({ ...localDraft, id: profile.draft.id }, asset => assets.get(asset) ?? "");
-        saved = await workspaceRequest<CloudProfile>({ op: "finish-import", id: draft.id, draft, revision: profile.revision });
-      }
+      const saved = await importLocalDraft(owner, localDraft);
       setProfiles(list => list.some(item => item.draft.id === saved.draft.id) ? list : [saved, ...list]);
       setImported(previous => new Set(previous).add(localDraft.id));
       setNotice("Draft copied to your account. You can still open the original in this browser.");
@@ -97,8 +82,11 @@ export default function CloudProfiles({ initial, publications, tags, owner, sign
         <div className="workspace-row"><h2>{draft.name}</h2><span className="demo-chip">{publication?.active ? publication.listed ? "Public · Listed" : "Public · Unlisted" : "Private draft"}</span></div>
         <p>{getTemplate(draft.templateSlug)?.title} · {tagCount} connected {tagCount === 1 ? "tag" : "tags"}</p>
         <div className="workspace-actions">
-          <Link className="demo-button" href={cloudEditorHref(draft)}>Edit draft</Link>
-          <Link className="demo-button secondary" href={profileShareHref(draft.id)} aria-label={`Share & tags for ${draft.name}`}>Share & tags</Link>
+          {publication?.active ? <>
+            <Link className="demo-button" href={`/p/${publication.slug}`}>Open page</Link>
+            <Link className="demo-button secondary" href={profileShareHref(draft.id)} aria-label={`Share & tags for ${draft.name}`}>Share &amp; tags</Link>
+            <Link className="demo-button secondary" href={cloudEditorHref(draft)}>Edit draft</Link>
+          </> : <Link className="demo-button" href={cloudEditorHref(draft)}>Continue editing</Link>}
           <button className="demo-button secondary" onClick={() => remove(profile)} disabled={busy}>Remove</button>
         </div>
         <details className="cloud-details">
@@ -115,7 +103,7 @@ export default function CloudProfiles({ initial, publications, tags, owner, sign
       <p>Choose which drafts to copy into your account. Your browser copies stay here.</p>
       {local.drafts.map(draft => <div key={draft.id} className="workspace-row cloud-local-draft">
         <span>{draft.name}</span><div className="workspace-actions">
-          <Link className="demo-button secondary" href={draftEditorHref(draft)}>Open local draft</Link>
+          <Link className="demo-button secondary" href={draftEditorHref(draft)}>Continue editing</Link>
           <button className="demo-button secondary" disabled={busy || imported.has(draft.id)} onClick={() => importDraft(draft)}>{imported.has(draft.id) ? "Copied" : "Copy to account"}</button>
         </div>
       </div>)}

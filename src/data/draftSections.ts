@@ -62,7 +62,6 @@ const specialSections: Record<TemplateRenderer, readonly SectionDefinition[]> = 
   ],
   aperture: [section("gallery", "Gallery", [...imageFields], "list"), contact],
   "sunday-cafe": [
-    photo,
     section("menu", "Menu", [field("name", "Item name"), field("description", "Description"), field("price", "Price")], "list"),
     address, hours,
   ],
@@ -73,7 +72,6 @@ const specialSections: Record<TemplateRenderer, readonly SectionDefinition[]> = 
     section("testimonial", "Testimonial", [field("quote", "Quote", "paragraph"), field("credit", "Credit")]),
   ],
   "after-hours": [
-    photo,
     section("releases", "Releases", [
       field("title", "Release title"), field("type", "Release type"), field("year", "Year"), field("url", "Listen URL", "url"),
     ], "list"),
@@ -95,7 +93,7 @@ const specialSections: Record<TemplateRenderer, readonly SectionDefinition[]> = 
 };
 
 export function templateSections(renderer: TemplateRenderer) {
-  return [heading, bio, ...specialSections[renderer], links];
+  return [heading, bio, photo, ...specialSections[renderer], links];
 }
 
 export const customSections = {

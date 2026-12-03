@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { TagProfile, TagRecord } from "@/lib/profileShare";
 import { workspaceRequest, type CloudTag } from "@/lib/workspaceContract";
-import TagPanels from "./TagPanels";
+import TagPanels, { type TagDesigns } from "./TagPanels";
 
-export default function CloudTags({ initial, profiles, profile }: { initial: CloudTag[]; profiles: TagProfile[]; profile?: TagProfile }) {
+export default function CloudTags({ initial, profiles, profile, tagDesigns }: { initial: CloudTag[]; profiles: TagProfile[]; profile?: TagProfile; tagDesigns?: TagDesigns }) {
   const router = useRouter();
   const [tags, setTags] = useState(initial);
 
@@ -19,5 +19,5 @@ export default function CloudTags({ initial, profiles, profile }: { initial: Clo
     router.refresh();
   }
 
-  return <TagPanels tags={tags} profiles={profiles} profile={profile} saveTag={saveTag} />;
+  return <TagPanels tags={tags} profiles={profiles} profile={profile} saveTag={saveTag} tagDesigns={tagDesigns} />;
 }

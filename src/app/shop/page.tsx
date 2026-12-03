@@ -1,16 +1,33 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import AppShell from "@/components/demo/AppShell";
-import { cosmetics, peso } from "@/data/workspace";
+import { cosmetics, materials, peso } from "@/data/workspace";
+import styles from "@/components/demo/accessories.module.css";
 
 export const metadata = { title: "Shop · LinkTag" };
 
 export default function ShopPage() {
   return (
     <AppShell>
-      <div className="demo-page-heading"><div><h1>Shop</h1><p>Find a detail that feels like you, on your profile or on your keys.</p></div><Link href="/dashboard/plans" className="demo-button secondary">Compare plans ↗</Link></div>
-      <section className="shop-feature"><div><h2>Make it a keychain.</h2><p>Choose a material and give your tag its own artwork.</p><Link href="/shop/keychain" className="demo-button">Design a keychain ↗</Link></div><div className="shop-feature-art" aria-hidden="true"><span>✦</span><span>✿</span></div></section>
+      <header className={styles.shopHeader}>
+        <div><h1>Keychain shop</h1><p>Pick a finish, add your artwork, and preview a keychain made for your LinkTag page.</p></div>
+        <div className="workspace-actions"><Link href="/dashboard/keychain" className="demo-button secondary">My keychains</Link><Link href="/shop/cart" className="demo-button">View cart</Link></div>
+      </header>
+      <ul className={styles.catalog} aria-label="Keychains by finish">
+        {materials.map(item => <li key={item.id}>
+          <Link className={styles.product} href={`/shop/keychain?finish=${item.id}`}>
+            <Image src={`/images/keychain-shop/${item.id}.webp`} alt={item.id === "laminated" ? "A matte pink tag with a burgundy star and silver split ring" : "A violet tag with a clear acrylic edge and green star"} width={1080} height={810} sizes="(max-width: 660px) 92vw, (max-width: 1320px) 42vw, 520px" />
+            <div className={styles.productDetails}>
+              <div><h2>{item.name}</h2><p>{item.detail}</p></div>
+              <div className={styles.productPrice}><strong>{peso(item.price)}</strong><ArrowRightIcon size={18} aria-hidden="true" /></div>
+            </div>
+          </Link>
+        </li>)}
+      </ul>
+      <p className={styles.shopNote}>AI product mockups · Demo checkout</p>
       <div className="demo-section-heading shop-heading"><h2>Profile cosmetics</h2><span className="demo-chip">Sample prices</span></div>
-      <div className="workspace-grid three">
+      <div className={`workspace-grid ${styles.cosmetics}`}>
         {cosmetics.map(item => (
           <article className="demo-panel workspace-panel" key={item.id}>
             <div className={`cosmetic-art art-${item.id}`} aria-hidden="true">{item.mark}</div>

@@ -50,7 +50,7 @@ export default function DraftContentFields({ draft, renderer, updateDraft }: Pro
         const definition = sectionDefinition(renderer, section.slot, section.kind);
         if (!definition) return null;
         return (
-          <details key={section.id} className="editor-section" open={section.slot === "heading" || section.slot === "bio" || section.id === lastAdded || undefined}>
+          <details key={section.id} className="editor-section" data-draft-slot={section.slot} open={section.slot === "heading" || section.slot === "bio" || section.id === lastAdded || undefined}>
             <summary>{section.title.trim() || definition.title}{section.hidden && <span>Hidden</span>}</summary>
             <div className="editor-section-body">
               {creative && (

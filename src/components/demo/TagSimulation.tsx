@@ -2,9 +2,9 @@
 
 import { demoTagProfiles, type TagRecord } from "@/lib/profileShare";
 import { updateWorkspace, useWorkspace } from "./workspaceState";
-import TagPanels from "./TagPanels";
+import TagPanels, { type TagDesigns } from "./TagPanels";
 
-export default function TagSimulation({ profileId }: { profileId?: string }) {
+export default function TagSimulation({ profileId, tagDesigns }: { profileId?: string; tagDesigns?: TagDesigns }) {
   const { tags } = useWorkspace();
   const profile = demoTagProfiles.find(item => item.id === profileId);
 
@@ -16,5 +16,5 @@ export default function TagSimulation({ profileId }: { profileId?: string }) {
     }));
   }
 
-  return <TagPanels tags={tags} profiles={demoTagProfiles} profile={profile} saveTag={saveTag} demo />;
+  return <TagPanels tags={tags} profiles={demoTagProfiles} profile={profile} saveTag={saveTag} tagDesigns={tagDesigns} demo />;
 }

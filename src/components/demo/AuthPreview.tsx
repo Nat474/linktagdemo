@@ -2,6 +2,7 @@ import Link from "next/link";
 import BrandLogo from "../BrandLogo";
 import { requestPasswordReset, resetPassword, signIn, signUp } from "@/app/auth/actions";
 import { backendConfigured } from "@/lib/supabase/config";
+import { draftAuthHref, draftReturnHref, type DraftReturn } from "@/lib/draftReturn";
 
 const forms = {
   "sign-in": { title: "Sign in to LinkTag", button: "Sign in", action: signIn },
@@ -20,7 +21,7 @@ const notices: Record<string, string> = {
   unavailable: "Account services are temporarily unavailable.",
 };
 
-export default function AuthPreview({ mode = "sign-in", status }: { mode?: keyof typeof forms; status?: string }) {
+export default function AuthPreview({ mode = "sign-in", status, continuation }: { mode?: keyof typeof forms; status?: string; continuation?: DraftReturn }) {
   const form = forms[mode];
   const notice = status && Object.hasOwn(notices, status) ? notices[status] : undefined;
   const newPassword = mode === "sign-up" || mode === "reset";
@@ -32,9 +33,11 @@ export default function AuthPreview({ mode = "sign-in", status }: { mode?: keyof
       </section>
       <section className="auth-form">
         <h1>{form.title}</h1>
+        {continuation && <p>Continue with the same draft after you sign in.</p>}
         {!backendConfigured && <p>Accounts are unavailable in this environment. The demo is open to explore.</p>}
         {notice && <p role="status">{notice}</p>}
         <form action={form.action}>
+          {continuation && <><input type="hidden" name="draft" value={continuation.draft} /><input type="hidden" name="template" value={continuation.template} /></>}
           <fieldset disabled={!backendConfigured}>
             {mode === "sign-up" && <label>Name<input name="name" autoComplete="name" maxLength={60} required /></label>}
             {mode !== "reset" && <label>Email<input name="email" type="email" autoComplete="email" required /></label>}
@@ -44,8 +47,8 @@ export default function AuthPreview({ mode = "sign-in", status }: { mode?: keyof
           </fieldset>
         </form>
         {mode === "sign-in" && <Link className="text-link" href="/forgot-password">Forgot password?</Link>}
-        <Link className="text-link" href={mode === "sign-in" ? "/sign-up" : "/sign-in"}>{mode === "sign-in" ? "New to LinkTag? Create an account" : "Back to sign in"}</Link>
-        <Link className="demo-button secondary" href="/dashboard">Continue to demo ↗</Link>
+        <Link className="text-link" href={draftAuthHref(mode === "sign-in" ? "/sign-up" : "/sign-in", continuation)}>{mode === "sign-in" ? "New to LinkTag? Create an account" : "Back to sign in"}</Link>
+        <Link className="demo-button secondary" href={continuation ? draftReturnHref(continuation) : "/dashboard"}>{continuation ? "Back to draft" : "Continue to demo ↗"}</Link>
       </section>
     </main>
   );

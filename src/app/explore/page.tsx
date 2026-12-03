@@ -9,6 +9,7 @@ import { draftPublicIdentity } from "@/data/drafts";
 import { getTemplate } from "@/data/templates";
 import { listedPublications } from "@/lib/workspaceServer";
 import { otherProfiles } from "@/data/directory";
+import { afterDarkProfile, campusProfile } from "@/data/workspace";
 
 export const metadata: Metadata = {
   title: "Explore · LinkTag",
@@ -20,6 +21,11 @@ const profileArt: Partial<Record<string, string>> = {
   "sunday-cafe": "/images/templates/sunday-cafe.png",
   "luna-vale": "/images/discovery/luna-studio.webp",
 };
+
+const jamiePages = [
+  { profile: campusProfile, category: "Student", role: "Jamie Park · Design sketchbook", tags: ["Campus", "Design projects", "Student"] },
+  { profile: afterDarkProfile, category: "Creator", role: "Jamie Park · Retro gaming journal", tags: ["Gaming", "Co-op", "Pixel art"] },
+] as const;
 
 const profileCovers: Partial<Record<string, ReactNode>> = {
   "noah-chen": <div className={styles.noahCover}><div className={styles.terminal}><i /><i /><i /><b>build<span>()</span></b></div></div>,
@@ -57,7 +63,9 @@ export default async function Explore({ searchParams }: { searchParams: Promise<
 
   return (
     <AppShell>
-      <ExploreGrid key={query} items={[...live, ...items]} initialQuery={query} />
+      <ExploreGrid key={query} items={[...live, ...jamiePages.map(({ profile, category, role, tags }) => ({
+        slug: profile.slug, identity: { name: profile.name, role, bio: profile.description }, category, tags, design: profile.name, image: profile.art,
+      })), ...items]} initialQuery={query} />
     </AppShell>
   );
 }

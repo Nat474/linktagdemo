@@ -12,24 +12,40 @@ import { updateWorkspace } from "./workspaceState";
 const tabs = ["Content", "Design"] as const;
 type Tab = typeof tabs[number];
 
-export default function DraftEditor({ draft, template, persistence, showLocalPreview, cloud }: {
+export default function DraftEditor({ draft, template, persistence, showLocalPreview, handoff, cloud }: {
   draft: DemoDraft;
   template: TemplateDefinition;
   persistence: "idle" | "stored" | "memory";
   showLocalPreview: boolean;
+  handoff?: ReactNode;
   cloud?: { status: string; updateDraft: (update: (draft: DemoDraft) => DemoDraft) => boolean; togglePreview: () => void; back: () => void; actions: ReactNode; busy: boolean };
 }) {
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [tab, setTab] = useState<Tab>("Content");
   const [confirmCreative, setConfirmCreative] = useState(false);
+  const [quickField, setQuickField] = useState<{ slot: "heading" | "cover" }>();
   const editorId = useId();
   const localPreview = useRef<HTMLElement>(null);
+  const fields = useRef<HTMLDivElement>(null);
   const warning = "Browser storage is unavailable. Your edits may be lost if you refresh.";
   const status = cloud?.status ?? (persistence === "memory" ? warning : persistence === "stored" ? "Saved in this browser" : "Drafts are saved in this browser.");
 
   useEffect(() => {
     if (showLocalPreview) localPreview.current?.focus();
   }, [showLocalPreview]);
+
+  useEffect(() => {
+    if (!quickField) return;
+    const section = fields.current?.querySelector<HTMLDetailsElement>(`[data-draft-slot="${quickField.slot}"]`);
+    if (!section) return;
+    section.open = true;
+    section.querySelector<HTMLInputElement>('input:not([type="checkbox"])')?.focus();
+  }, [quickField]);
+
+  function openField(slot: "heading" | "cover") {
+    setTab("Content");
+    setQuickField({ slot });
+  }
 
   function updateDraft(update: (draft: DemoDraft) => DemoDraft) {
     if (cloud) return cloud.updateDraft(update);
@@ -66,6 +82,7 @@ export default function DraftEditor({ draft, template, persistence, showLocalPre
             {persistence === "memory" && <p role="status">{warning}</p>}
           </div>
           {cloud ? <button className="demo-button secondary" type="button" onClick={cloud.togglePreview}>Back to editing</button> : <Link className="demo-button secondary" href={draftEditorHref(draft)}>Back to editing</Link>}
+          {handoff}
         </div>
         <DraftPage draft={draft} renderer={template.renderer} />
       </section>
@@ -83,8 +100,22 @@ export default function DraftEditor({ draft, template, persistence, showLocalPre
         {cloud ? <button type="button" className="demo-button" onClick={cloud.togglePreview}>Preview my page</button> : <Link className="demo-button" href={draftEditorHref(draft, "preview")}>Preview my page</Link>}
         {cloud?.actions}
       </div>
+      {handoff && <div className="draft-publish-handoff">{handoff}</div>}
       <div className="draft-editor-layout">
         <div className="demo-panel workspace-panel draft-editor-form" inert={cloud?.busy ?? false}>
+          {draft.mode === "follow" && <div className="workspace-actions draft-quick-start" aria-label="Quick start" role="group">
+            <button type="button" className="demo-button secondary" onClick={() => openField("heading")}>{draft.sections.find(section => section.slot === "heading")?.values.name ? "Edit your name" : "Add your name"}</button>
+            <button type="button" className="demo-button secondary" onClick={() => openField("cover")}>{draft.sections.find(section => section.slot === "cover")?.values.image ? "Change photo" : "Add a photo"}</button>
+          </div>}
+          <div className="editor-tabs" role="tablist" aria-label="Editor controls">
+            {tabs.map(item => <button key={item} type="button" id={`${editorId}-${item}`} role="tab" aria-selected={item === tab}
+              aria-controls={`${editorId}-panel`} tabIndex={item === tab ? 0 : -1} onKeyDown={onTabKey} onClick={() => setTab(item)}>{item}</button>)}
+          </div>
+          <div ref={fields} id={`${editorId}-panel`} role="tabpanel" aria-labelledby={`${editorId}-${tab}`}>
+            {tab === "Content"
+              ? <DraftContentFields draft={draft} renderer={template.renderer} updateDraft={updateDraft} />
+              : <DraftDesignFields draft={draft} renderer={template.renderer} updateDraft={updateDraft} />}
+          </div>
           {draft.mode === "follow" && (
             <div className="editor-mode-action">
               {confirmCreative ? (
@@ -101,15 +132,6 @@ export default function DraftEditor({ draft, template, persistence, showLocalPre
               ) : <button type="button" className="demo-button secondary" onClick={() => setConfirmCreative(true)}>Unlock Creative mode</button>}
             </div>
           )}
-          <div className="editor-tabs" role="tablist" aria-label="Editor controls">
-            {tabs.map(item => <button key={item} type="button" id={`${editorId}-${item}`} role="tab" aria-selected={item === tab}
-              aria-controls={`${editorId}-panel`} tabIndex={item === tab ? 0 : -1} onKeyDown={onTabKey} onClick={() => setTab(item)}>{item}</button>)}
-          </div>
-          <div id={`${editorId}-panel`} role="tabpanel" aria-labelledby={`${editorId}-${tab}`}>
-            {tab === "Content"
-              ? <DraftContentFields draft={draft} renderer={template.renderer} updateDraft={updateDraft} />
-              : <DraftDesignFields draft={draft} renderer={template.renderer} updateDraft={updateDraft} />}
-          </div>
         </div>
         <section className="editor-stage draft-live-preview" aria-labelledby={`${editorId}-canvas`}>
           <div className="draft-canvas-heading">

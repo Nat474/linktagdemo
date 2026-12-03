@@ -49,7 +49,7 @@ export default function GuidePage() {
             </div>
             <div className={styles.stepCopy}>
               <h2>Make it yours</h2>
-              <p>Add text, photos, and links, then select <strong>Preview my page</strong> to see how it looks. Guest drafts are saved in the browser you used to make them.</p>
+              <p>Start with <strong>Add your name</strong> and <strong>Add a photo</strong>. Select <strong>Preview my page</strong> to see how it looks. Guest drafts stay in this browser.</p>
             </div>
           </li>
           <li className={styles.step}>
@@ -59,7 +59,7 @@ export default function GuidePage() {
             </div>
             <div className={styles.stepCopy}>
               <h2>Publish and share</h2>
-              <p>Sign in when you’re ready to publish. If you started as a guest, choose <strong>Copy to account</strong> in <Link className="text-link" href="/dashboard/profile">My Profiles</Link>. Open your draft and select <strong>Publish profile</strong>, then use <strong>Share &amp; tags</strong> to copy the link or download the QR code.</p>
+              <p>Choose <strong>Sign in to publish</strong> from a guest draft, then <strong>Copy to account</strong> when you return. Select <strong>Publish profile</strong> and use <strong>Copy link</strong> or <strong>Download QR</strong>. You can find them again in <Link className="text-link" href="/dashboard/profile">My Profiles</Link> under <strong>Share &amp; tags</strong>.</p>
             </div>
           </li>
         </ol>
@@ -68,7 +68,7 @@ export default function GuidePage() {
           <div className={styles.keyArt} aria-hidden="true"><KeyIcon size={31} weight="duotone" /></div>
           <div>
             <h2 id="guide-keychains">Connect a keychain <span>Optional</span></h2>
-            <p>In <Link className="text-link" href="/dashboard/keychain">Keychains</Link>, you can change which published page a printed tag opens. The same tag QR still works. Guests can try <strong>Preview scan</strong> on a demo tag.</p>
+            <p>In <Link className="text-link" href="/dashboard/keychain">Keychains</Link>, pair artwork with a tag and choose which published page it opens. You can change that page and keep using the same printed tag QR. Try <strong>Preview scan</strong> to check where it goes.</p>
           </div>
         </section>
       </div>

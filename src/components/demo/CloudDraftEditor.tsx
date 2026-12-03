@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import ProfileActions from "@/components/ProfileActions";
 import { useRouter } from "next/navigation";
 import { type DemoDraft } from "@/data/drafts";
 import type { TemplateDefinition } from "@/data/templates";
@@ -199,7 +200,11 @@ export default function CloudDraftEditor({ initial, template, owner, initialPrev
           </>}
         </div>
       </form>
-      {publication?.active && <div><Link className="demo-button secondary" href={profileShareHref(draft.id)}>Share & tags</Link></div>}
+      {publication?.active && <div className="workspace-actions">
+        <ProfileActions path={`/p/${publication.slug}`} name={draft.name} role="" copyOnly />
+        <Link className="demo-button secondary" href={`${profileShareHref(draft.id)}#profile-qr-downloads`}>Download QR</Link>
+        <Link className="text-link" href={profileShareHref(draft.id)}>Share &amp; tags</Link>
+      </div>}
     </section>}
     {publishStatus && <p className="cloud-feedback" role="status">{publishStatus}</p>}
   </DraftMediaScope>;

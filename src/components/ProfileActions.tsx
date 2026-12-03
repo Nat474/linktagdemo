@@ -48,7 +48,7 @@ export default function ProfileActions({ path, name, role, copyOnly = false }: {
     <div className="profile-actions">
       <div className="action-buttons">
         {!copyOnly && <button className="demo-button" type="button" disabled={busy} onClick={() => act(false)}><ShareNetworkIcon size={17} /><span>Share</span></button>}
-        <button className="demo-button secondary" type="button" disabled={busy} onClick={() => act(true)}><CopyIcon size={17} /><span>Copy link</span></button>
+        <button className={`demo-button${copyOnly ? "" : " secondary"}`} type="button" disabled={busy} onClick={() => act(true)}><CopyIcon size={17} /><span>Copy link</span></button>
       </div>
       <div className="action-feedback" role="status" aria-live="polite" aria-atomic="true">
         {notice && <div className="action-notice"><p>{notice}</p>{manual && <a className="manual-profile-link" href={url}>{url}</a>}<button type="button" aria-label="Dismiss message" onClick={() => { setNotice(""); setManual(false); }}><XIcon size={16} /></button></div>}
