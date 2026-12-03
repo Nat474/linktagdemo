@@ -1,5 +1,5 @@
 import { ownedProfiles } from "@/data/workspace";
-import type { CloudProfile, CloudTag, Publication } from "./workspaceContract";
+import { workspaceProfileName, type CloudProfile, type CloudTag, type Publication } from "./workspaceContract";
 
 export type TagRecord = Omit<CloudTag, "code"> & { code?: string };
 export type TagProfile = { id: string; name: string; slug?: string; published: boolean };
@@ -16,6 +16,6 @@ export function tagProfiles(profiles: CloudProfile[], publications: Publication[
   const byProfile = new Map(publications.map(item => [item.profile_id, item]));
   return profiles.map(({ draft }) => {
     const publication = byProfile.get(draft.id);
-    return { id: draft.id, name: draft.name, slug: publication?.slug, published: publication?.active ?? false };
+    return { id: draft.id, name: workspaceProfileName(draft, publication), slug: publication?.slug, published: publication?.active ?? false };
   });
 }

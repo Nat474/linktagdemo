@@ -11,11 +11,12 @@ import { PaletteIcon } from "@phosphor-icons/react/dist/ssr/Palette";
 import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import { TagIcon } from "@phosphor-icons/react/dist/ssr/Tag";
 import { UsersThreeIcon } from "@phosphor-icons/react/dist/ssr/UsersThree";
+import { SampleProfileText } from "./demo/SampleProfileText";
 import { SiteFooter } from "./SiteChrome";
 import ProfileHeader, { type ProfilePresentation } from "./ProfileChrome";
 import { business, student, type DemoIdentity } from "@/data/templates";
 
-function DemoIdentityCard({ identity, isStudent }: { identity: DemoIdentity; isStudent: boolean }) {
+function DemoIdentityCard({ identity, isStudent, demo }: { identity: DemoIdentity; isStudent: boolean; demo: boolean }) {
   return (
     <aside className="identity-column" aria-label={`About ${identity.name}`}>
       <section className="identity-card" aria-labelledby="profile-name">
@@ -25,9 +26,9 @@ function DemoIdentityCard({ identity, isStudent }: { identity: DemoIdentity; isS
         </div>
         <div className="identity-content">
           <div className={`avatar${isStudent ? "" : " studio-avatar"}`} aria-label={`${identity.name} initials`}>{identity.initials}<span className="avatar-flower" aria-hidden="true">{isStudent ? <GraduationCapIcon size={17} /> : <AsteriskSimpleIcon size={17} />}</span></div>
-          <div className="identity-heading"><h1 id="profile-name">{identity.name}</h1><p className="profile-role">{identity.role}</p></div>
+          <div className="identity-heading"><h1 id="profile-name"><SampleProfileText demo={demo} field="headline">{identity.name}</SampleProfileText></h1><p className="profile-role">{identity.role}</p></div>
           <p className="location"><MapPinIcon size={16} />{identity.location}</p>
-          <p className="profile-bio">{identity.bio}</p>
+          <p className="profile-bio"><SampleProfileText demo={demo} field="intro">{identity.bio}</SampleProfileText></p>
           <p className="availability"><span aria-hidden="true" />{identity.availability}</p>
           <span className="contact-button demo-control" aria-disabled="true">{isStudent ? "Say hello" : "Let’s work together"}<ArrowUpRightIcon size={19} /></span>
           <span className="lt-button save-button demo-control" aria-disabled="true"><ArrowDownIcon size={18} />Save contact</span>
@@ -79,14 +80,14 @@ function BusinessContent() {
   );
 }
 
-export default function DemoTemplatePage({ kind, mode = "template", publicPath }: { kind: "student" | "business"; mode?: ProfilePresentation; publicPath?: string }) {
+export default function DemoTemplatePage({ kind, mode = "template", publicPath, demo = false }: { kind: "student" | "business"; mode?: ProfilePresentation; publicPath?: string; demo?: boolean }) {
   const isStudent = kind === "student";
   return (
     <div className={`linktag-page ${mode === "template" ? "template-preview-page" : "public-profile-page"} ${kind}-preview-page`}>
-      <a className="skip-link" href="#profile">Skip to profile</a>
-      <ProfileHeader mode={mode} templateSlug={kind} title={isStudent ? "Student" : "Business"} identity={isStudent ? student : business} publicPath={publicPath} />
-      <main id="profile" className="profile-layout" tabIndex={-1}><DemoIdentityCard identity={isStudent ? student : business} isStudent={isStudent} />{isStudent ? <StudentContent /> : <BusinessContent />}</main>
-      <SiteFooter />
+      {!demo && <><a className="skip-link" href="#profile">Skip to profile</a>
+      <ProfileHeader mode={mode} templateSlug={kind} title={isStudent ? "Student" : "Business"} identity={isStudent ? student : business} publicPath={publicPath} /></>}
+      <main id="profile" className="profile-layout" tabIndex={-1}><DemoIdentityCard identity={isStudent ? student : business} isStudent={isStudent} demo={demo} />{isStudent ? <StudentContent /> : <BusinessContent />}</main>
+      {!demo && <SiteFooter />}
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { demoProfileCopy } from "@/data/demoEdits";
+import { SampleProfileText } from "./SampleProfileText";
 import styles from "./GamingIdentity.module.css";
 
 const rotation = [
@@ -7,7 +9,7 @@ const rotation = [
   { game: "Overcooked! 2", mode: "Co-op · Chaos pick", note: "The plan was one cook and one runner. Somehow we both ended up on dish duty." },
 ];
 
-export default function GamingIdentity({ asPreview = false }: { asPreview?: boolean }) {
+export default function GamingIdentity({ asPreview = false, demo = false }: { asPreview?: boolean; demo?: boolean }) {
   const Heading = asPreview ? "h2" : "h1";
   const SectionHeading = asPreview ? "h3" : "h2";
   return (
@@ -15,8 +17,8 @@ export default function GamingIdentity({ asPreview = false }: { asPreview?: bool
       <header className={styles.cover}>
         <div>
           <p className={styles.label}>Jamie Park’s gaming journal</p>
-          <Heading className={styles.title}>Jamie <span>After Dark</span></Heading>
-          <p>Here’s what I’m playing after class, what went wrong in co-op, and what I’m drawing one pixel at a time.</p>
+          <Heading className={styles.title}><SampleProfileText demo={demo} field="headline">Jamie <span>After Dark</span></SampleProfileText></Heading>
+          <p><SampleProfileText demo={demo} field="intro">{demoProfileCopy.afterDark.intro}</SampleProfileText></p>
         </div>
         <Image
           className={styles.handheld}

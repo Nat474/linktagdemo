@@ -166,14 +166,14 @@ export async function POST(request: Request) {
       const { data, error } = await admin.rpc("publish_linktag_profile", {
         requested_id: id, requested_owner: owner, expected_revision: body.revision,
         requested_slug: slug, requested_snapshot: snapshot, requested_listing: body.listed,
-      }).single<Publication>();
+      }).single<Omit<Publication, "public_name">>();
       if (error?.code === "23505") return fail("That public URL is already taken.", 409);
       if (error?.code === "40001") return conflict();
       if (error?.code === "22023") return fail("This profile already has a permanent public URL.", 409);
       if (error?.code === "P0002") return missing();
       if (error) throw error;
       if (!data) return unavailable();
-      return ok({ publication: { profile_id: data.profile_id, slug: data.slug, active: data.active, listed: data.listed } });
+      return ok({ publication: { profile_id: data.profile_id, slug: data.slug, active: data.active, listed: data.listed, public_name: publicName } });
     }
 
     if (op === "save" || op === "copy" || op === "finish-import") {

@@ -12,15 +12,16 @@ import { TagIcon } from "@phosphor-icons/react/dist/ssr/Tag";
 import type { Profile } from "@/data/profile";
 import ProjectPreview from "./ProjectPreview";
 import { SiteFooter } from "./SiteChrome";
+import { SampleProfileText } from "./demo/SampleProfileText";
 import ProfileHeader, { type ProfilePresentation } from "./ProfileChrome";
 
 const serviceIcons = { brand: PaletteIcon, web: GlobeHemisphereWestIcon, partner: HandshakeIcon };
 
-export default function ProfilePage({ profile, mode = "template", publicPath }: { profile: Profile; mode?: ProfilePresentation; publicPath?: string }) {
+export default function ProfilePage({ profile, mode = "template", publicPath, demo = false }: { profile: Profile; mode?: ProfilePresentation; publicPath?: string; demo?: boolean }) {
   return (
     <div className={`linktag-page${mode === "template" ? " template-preview-page" : " public-profile-page"}`}>
-      <a className="skip-link" href="#profile">Skip to profile</a>
-      <ProfileHeader mode={mode} title="Portfolio" templateSlug="portfolio" identity={profile} publicPath={publicPath} />
+      {!demo && <><a className="skip-link" href="#profile">Skip to profile</a>
+      <ProfileHeader mode={mode} title="Portfolio" templateSlug="portfolio" identity={profile} publicPath={publicPath} /></>}
 
       <main id="profile" className="profile-layout" tabIndex={-1}>
         <aside className="identity-column" aria-label={`About ${profile.name}`}>
@@ -37,11 +38,11 @@ export default function ProfilePage({ profile, mode = "template", publicPath }: 
                 <span className="avatar-flower" aria-hidden="true"><AsteriskSimpleIcon size={17} weight="bold" /></span>
               </div>
               <div className="identity-heading">
-                <h1 id="profile-name">{profile.name}</h1>
+                <h1 id="profile-name"><SampleProfileText demo={demo} field="headline">{profile.name}</SampleProfileText></h1>
                 <p className="profile-role">{profile.role}</p>
               </div>
               <p className="location"><MapPinIcon size={16} />{profile.location}</p>
-              <p className="profile-bio">{profile.bio}</p>
+              <p className="profile-bio"><SampleProfileText demo={demo} field="intro">{profile.bio}</SampleProfileText></p>
               <p className="availability"><span aria-hidden="true" />{profile.availability}</p>
               <span className="contact-button demo-control" aria-disabled="true">Get in touch<ArrowUpRightIcon size={19} /></span>
               <span className="lt-button save-button demo-control" aria-disabled="true"><ArrowDownIcon size={18} />Save contact</span>
@@ -114,7 +115,7 @@ export default function ProfilePage({ profile, mode = "template", publicPath }: 
         </div>
       </main>
 
-      <SiteFooter />
+      {!demo && <SiteFooter />}
     </div>
   );
 }

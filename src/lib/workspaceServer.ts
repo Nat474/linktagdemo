@@ -6,7 +6,7 @@ import { backendAdmin, getSession } from "@/lib/supabase/server";
 import { slugPattern, tagCodePattern, type CloudProfile, type CloudTag, type Publication } from "./workspaceContract";
 
 export const noStore = { "Cache-Control": "no-store" };
-export const publicationFields = "profile_id, slug, active, listed";
+export const publicationFields = "profile_id, slug, active, listed, public_name:snapshot->>name";
 export const profileFields = "id, name, template_slug, draft_document, revision, import_pending";
 export const tagFields = "id, code, label, profile_id, enabled";
 export type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>;
@@ -33,7 +33,7 @@ export async function ownerWorkspace(session: Session) {
   const error = results.find(result => result.error)?.error;
   if (error) throw error;
   const [profiles, publications, tags] = results;
-  return { profiles: profiles.data?.map(toCloudProfile) ?? [], publications: (publications.data ?? []) as Publication[], tags: (tags.data ?? []) as CloudTag[] };
+  return { profiles: profiles.data?.map(toCloudProfile) ?? [], publications: (publications.data ?? []) satisfies Publication[], tags: (tags.data ?? []) as CloudTag[] };
 }
 
 export const publicPublication = cache(async (slug: string) => {

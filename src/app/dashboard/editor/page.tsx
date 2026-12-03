@@ -5,6 +5,8 @@ import { uuidPattern } from "@/lib/workspaceContract";
 import CloudDraftEditor from "@/components/demo/CloudDraftEditor";
 import WorkspaceUnavailable from "@/components/demo/WorkspaceUnavailable";
 import AppShell from "@/components/demo/AppShell";
+import DemoProfileEditor from "@/components/demo/DemoProfileEditor";
+import { seededDemoEdits } from "@/data/demoEdits";
 import EditorPreview from "@/components/demo/EditorPreview";
 import GamingIdentity from "@/components/demo/GamingIdentity";
 import TemplateThumbnail from "@/components/TemplateThumbnail";
@@ -19,6 +21,12 @@ type Props = { searchParams: Promise<{ template?: string; profile?: string; draf
 
 export default async function EditorPage({ searchParams }: Props) {
   const query = await searchParams;
+  if (query.source === "demo") {
+    const slug = query.profile;
+    const sample = slug && seededDemoEdits(slug);
+    if (!slug || !sample) notFound();
+    return <AppShell><DemoProfileEditor key={slug} slug={slug} title={sample.title} initial={sample.edits} /></AppShell>;
+  }
   if (query.source === "cloud") {
     const session = await getSession();
     if (!session) redirect("/sign-in");

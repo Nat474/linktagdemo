@@ -2,8 +2,9 @@ import Image from "next/image";
 import { AsteriskSimpleIcon } from "@phosphor-icons/react/dist/ssr/AsteriskSimple";
 import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { campus } from "@/data/designs";
+import { SampleProfileText } from "../demo/SampleProfileText";
 
-export default function CampusNotesDesign({ compact = false }: { compact?: boolean }) {
+export default function CampusNotesDesign({ compact = false, demo = false }: { compact?: boolean; demo?: boolean }) {
   const Heading = compact ? "h3" : "h1";
   const SectionHeading = compact ? "h4" : "h2";
   const ProjectHeading = compact ? "h5" : "h3";
@@ -15,8 +16,8 @@ export default function CampusNotesDesign({ compact = false }: { compact?: boole
           <div className="campus-topline"><span>Campus Notes</span><span>{campus.degree} · {campus.years}</span></div>
           <div className="campus-hero">
             <div>
-              <Heading className="signature-name">Jamie Park<span className="campus-period">.</span></Heading>
-              <p className="campus-intro">{campus.bio}</p>
+              <Heading className="signature-name"><SampleProfileText demo={demo} field="headline">{campus.name}</SampleProfileText><span className="campus-period">.</span></Heading>
+              <p className="campus-intro"><SampleProfileText demo={demo} field="intro">{campus.bio}</SampleProfileText></p>
               <span className="campus-location"><MapPinIcon size={15} aria-hidden="true" />{campus.location}</span>
             </div>
             <div className="campus-sticker" aria-hidden="true"><AsteriskSimpleIcon size={50} weight="light" /></div>

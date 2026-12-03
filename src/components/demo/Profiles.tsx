@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { demoEditHref } from "@/data/demoEdits";
 import { draftEditorHref, draftLimits } from "@/data/drafts";
 import { getTemplate } from "@/data/templates";
 import { ownedProfiles } from "@/data/workspace";
@@ -115,6 +116,7 @@ export default function Profiles() {
               <p>{tagCount} connected {tagCount === 1 ? "tag" : "tags"}</p>
               <div className="workspace-actions">
                 <Link className="demo-button" href={`/p/${profile.slug}`}>Open page <span aria-hidden="true">↗</span></Link>
+                <Link className="demo-button secondary" href={demoEditHref(profile.slug)} aria-label={`Try editing ${profile.name}`}>Try editing</Link>
                 <Link className="demo-button secondary" href={profileShareHref(profile.slug)} aria-label={`Share & tags for ${profile.name}`}>Share &amp; tags</Link>
               </div>
             </article>;

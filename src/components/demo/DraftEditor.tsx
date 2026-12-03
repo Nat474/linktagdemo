@@ -18,7 +18,7 @@ export default function DraftEditor({ draft, template, persistence, showLocalPre
   persistence: "idle" | "stored" | "memory";
   showLocalPreview: boolean;
   handoff?: ReactNode;
-  cloud?: { status: string; updateDraft: (update: (draft: DemoDraft) => DemoDraft) => boolean; togglePreview: () => void; back: () => void; actions: ReactNode; busy: boolean };
+  cloud?: { title: string; publicationStatus: string; status: string; updateDraft: (update: (draft: DemoDraft) => DemoDraft) => boolean; togglePreview: () => void; back: () => void; actions: ReactNode; busy: boolean };
 }) {
   const [device, setDevice] = useState<"desktop" | "mobile">("desktop");
   const [tab, setTab] = useState<Tab>("Content");
@@ -92,7 +92,7 @@ export default function DraftEditor({ draft, template, persistence, showLocalPre
   return (
     <>
       <div className="demo-page-heading">
-        <div><h1>{draft.name}</h1><p>{template.title} · {draft.mode === "creative" ? "Creative" : "Follow template"}</p></div>
+        <div><h1>{cloud?.title ?? draft.name}</h1><p>{template.title} · {draft.mode === "creative" ? "Creative" : "Follow template"}</p>{cloud && <span className="demo-chip">{cloud.publicationStatus}</span>}</div>
         {cloud ? <button className="demo-button secondary" type="button" disabled={cloud.busy} onClick={cloud.back}>Back to profiles</button> : <Link href="/dashboard/profile" className="demo-button secondary">Back to profiles</Link>}
       </div>
       <div className="editor-toolbar draft-toolbar">

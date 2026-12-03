@@ -941,3 +941,48 @@
 .cloud-discovery-preview { height: 100%; padding: clamp(18px, 3vw, 42px); display: flex; flex-direction: column; justify-content: center; gap: 8px; background: #272339; color: #f6f0f7; }
 .cloud-discovery-preview strong { font: 700 clamp(18px, 3vw, 44px)/1 var(--font-grotesk), sans-serif; overflow-wrap: anywhere; }
 .cloud-discovery-preview p { overflow-wrap: anywhere; }
+
+.demo-edit-toolbar { margin-bottom: 16px; }
+.demo-edit-layout { display: grid; grid-template-columns: minmax(220px, 268px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.demo-edit-layout.expanded { grid-template-columns: minmax(0, 1fr); }
+.demo-edit-fields h2 { margin-bottom: 14px; }
+.demo-edit-fields textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--text);
+  resize: vertical;
+}
+.demo-edit-fields .cloud-form input { width: 100%; }
+.demo-edit-fields .cloud-form p { margin: 0; }
+.demo-edit-layout .demo-edit-stage { grid-row: auto; grid-column: auto; }
+.demo-edit-frame {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 70dvh, 720px);
+  margin-inline: auto;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface);
+}
+.demo-edit-frame.mobile { max-width: 390px; }
+.demo-preview-link {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 20px auto;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  text-decoration: underline;
+}
+.demo-page-heading .demo-chip { margin-top: 8px; }
+.public-header .demo-edit-link { padding-inline: 12px; white-space: nowrap; }
+@media (max-width: 900px) {
+  .demo-edit-layout { grid-template-columns: minmax(0, 1fr); }
+}

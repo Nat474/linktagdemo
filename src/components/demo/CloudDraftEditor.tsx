@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { type DemoDraft } from "@/data/drafts";
 import type { TemplateDefinition } from "@/data/templates";
 import { profileShareHref } from "@/lib/profileShare";
-import { cloudEditorHref, workspaceRequest, WorkspaceError, type CloudProfile, type Publication } from "@/lib/workspaceContract";
+import { cloudEditorHref, publicationLabel, workspaceProfileName, workspaceRequest, WorkspaceError, type CloudProfile, type Publication } from "@/lib/workspaceContract";
 import DraftEditor from "./DraftEditor";
 import DraftMediaScope from "./DraftMediaScope";
 
@@ -160,6 +160,7 @@ export default function CloudDraftEditor({ initial, template, owner, initialPrev
       });
       setPublication(saved);
       setPublishStatus("Your public profile is live.");
+      router.refresh();
     });
   }
 
@@ -170,12 +171,15 @@ export default function CloudDraftEditor({ initial, template, owner, initialPrev
       await workspaceRequest({ op, id: draft.id, listed });
       setPublication({ ...publication, listed, active: op !== "unpublish" });
       setPublishStatus(op === "unpublish" ? "Profile unpublished. Your URL is reserved." : "Explore visibility updated.");
+      router.refresh();
     });
   }
 
+  const name = workspaceProfileName(draft, publication);
+
   return <DraftMediaScope scope={{ owner, profile: draft.id }}>
     <DraftEditor draft={draft} template={template} persistence="idle" showLocalPreview={preview} cloud={{
-      status, updateDraft, togglePreview: () => setPreview(value => !value), busy,
+      title: name, publicationStatus: publicationLabel(publication), status, updateDraft, togglePreview: () => setPreview(value => !value), busy,
       back: () => void perform(async () => { if (await flush()) router.push("/dashboard/profile"); }),
       actions: <>
         {collision && <div className="workspace-actions">
@@ -187,7 +191,7 @@ export default function CloudDraftEditor({ initial, template, owner, initialPrev
     }} />
     {!preview && <section className="demo-panel workspace-panel cloud-publish" aria-labelledby="publish-heading">
       <h2 id="publish-heading">Publish and share</h2>
-      <p>Publishing makes a copy of your saved draft visible at a permanent URL. Keep editing privately between publishes.</p>
+      <p>{publication?.active ? "Your edits stay private until you publish updates." : "Publishing makes a copy of your saved draft visible at a permanent URL."}</p>
       {publication && <p>{publication.active ? <a className="text-link" href={`/p/${publication.slug}`} target="_blank" rel="noopener noreferrer">View public profile ↗</a> : `Reserved URL /p/${publication.slug}`}</p>}
       <form key={`${publication?.active}-${publication?.listed}`} className="cloud-form" onSubmit={publish}>
         {!publication && <label>Public URL <input name="slug" autoComplete="off" minLength={3} maxLength={48} pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="your-profile" required /></label>}
@@ -201,7 +205,7 @@ export default function CloudDraftEditor({ initial, template, owner, initialPrev
         </div>
       </form>
       {publication?.active && <div className="workspace-actions">
-        <ProfileActions path={`/p/${publication.slug}`} name={draft.name} role="" copyOnly />
+        <ProfileActions path={`/p/${publication.slug}`} name={name} role="" copyOnly />
         <Link className="demo-button secondary" href={`${profileShareHref(draft.id)}#profile-qr-downloads`}>Download QR</Link>
         <Link className="text-link" href={profileShareHref(draft.id)}>Share &amp; tags</Link>
       </div>}

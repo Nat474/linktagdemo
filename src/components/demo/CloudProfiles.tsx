@@ -5,7 +5,7 @@ import Link from "next/link";
 import { draftEditorHref, type DemoDraft } from "@/data/drafts";
 import { getTemplate } from "@/data/templates";
 import { profileShareHref } from "@/lib/profileShare";
-import { cloudEditorHref, workspaceRequest, type CloudProfile, type CloudTag, type Publication } from "@/lib/workspaceContract";
+import { cloudEditorHref, publicationLabel, workspaceProfileName, workspaceRequest, type CloudProfile, type CloudTag, type Publication } from "@/lib/workspaceContract";
 import { importLocalDraft } from "./importLocalDraft";
 import { useWorkspace } from "./workspaceState";
 
@@ -14,7 +14,7 @@ export default function CloudProfiles({ initial, publications, tags, owner, sign
 }) {
   const [profiles, setProfiles] = useState(initial);
   const [visibility, setVisibility] = useState(publications);
-  const [deleted, setDeleted] = useState<CloudProfile>();
+  const [deleted, setDeleted] = useState<{ profile: CloudProfile; name: string }>();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(signOutFailed ? "Couldn’t sign out. Try again." : "");
   const [imported, setImported] = useState<Set<string>>(new Set());
@@ -36,16 +36,16 @@ export default function CloudProfiles({ initial, publications, tags, owner, sign
     await perform(async () => {
       const saved = await workspaceRequest<CloudProfile>({ op: "save", id: profile.draft.id, revision: profile.revision, draft: { ...profile.draft, name: data.get("name") } });
       setProfiles(list => list.map(item => item.draft.id === saved.draft.id ? saved : item));
-      setNotice("Profile renamed.");
+      setNotice("Draft renamed.");
     });
   }
 
-  async function remove(profile: CloudProfile) {
-    if (!window.confirm(`Remove “${profile.draft.name}”? Its public page and tags will be unavailable.`)) return;
+  async function remove(profile: CloudProfile, name: string) {
+    if (!window.confirm(`Remove “${name}”? Its public page and tags will be unavailable.`)) return;
     await perform(async () => {
       await workspaceRequest({ op: "delete", id: profile.draft.id });
       setProfiles(list => list.filter(item => item.draft.id !== profile.draft.id));
-      setDeleted(profile);
+      setDeleted({ profile, name });
       setVisibility(list => list.map(item => item.profile_id === profile.draft.id ? { ...item, active: false, listed: false } : item));
       setNotice("Profile removed.");
     });
@@ -72,25 +72,26 @@ export default function CloudProfiles({ initial, publications, tags, owner, sign
 
   return <div className="workspace-stack cloud-workspace">
     {notice && <p className="cloud-feedback" role="status">{notice}</p>}
-    {deleted && <div className="demo-panel workspace-panel workspace-actions"><span>Removed {deleted.draft.name}</span><button className="demo-button secondary" disabled={busy} onClick={() => restore(deleted)}>Undo</button></div>}
+    {deleted && <div className="demo-panel workspace-panel workspace-actions"><span>Removed {deleted.name}</span><button className="demo-button secondary" disabled={busy} onClick={() => restore(deleted.profile)}>Undo</button></div>}
     {profiles.length === 0 && <section className="demo-panel workspace-panel"><h2>Start your first profile</h2><p>Pick a template and make it your own.</p></section>}
     {profiles.map(profile => {
       const { draft, revision } = profile;
       const publication = visibility.find(item => item.profile_id === draft.id);
+      const name = workspaceProfileName(draft, publication);
       const tagCount = tags.filter(tag => tag.profile_id === draft.id).length;
       return <section className="demo-panel workspace-panel cloud-profile" key={draft.id}>
-        <div className="workspace-row"><h2>{draft.name}</h2><span className="demo-chip">{publication?.active ? publication.listed ? "Public · Listed" : "Public · Unlisted" : "Private draft"}</span></div>
+        <div className="workspace-row"><h2>{name}</h2><span className="demo-chip">{publicationLabel(publication)}</span></div>
         <p>{getTemplate(draft.templateSlug)?.title} · {tagCount} connected {tagCount === 1 ? "tag" : "tags"}</p>
         <div className="workspace-actions">
           {publication?.active ? <>
             <Link className="demo-button" href={`/p/${publication.slug}`}>Open page</Link>
-            <Link className="demo-button secondary" href={profileShareHref(draft.id)} aria-label={`Share & tags for ${draft.name}`}>Share &amp; tags</Link>
-            <Link className="demo-button secondary" href={cloudEditorHref(draft)}>Edit draft</Link>
+            <Link className="demo-button secondary" href={profileShareHref(draft.id)} aria-label={`Share & tags for ${name}`}>Share &amp; tags</Link>
+            <Link className="demo-button secondary" href={cloudEditorHref(draft)}>Edit profile</Link>
           </> : <Link className="demo-button" href={cloudEditorHref(draft)}>Continue editing</Link>}
-          <button className="demo-button secondary" onClick={() => remove(profile)} disabled={busy}>Remove</button>
+          <button className="demo-button secondary" onClick={() => remove(profile, name)} disabled={busy}>Remove</button>
         </div>
         <details className="cloud-details">
-          <summary>Rename draft</summary>
+          <summary>{publication?.active ? "Rename private draft" : "Rename draft"}</summary>
           <form className="cloud-form" key={revision} onSubmit={event => rename(event, profile)}>
             <label>Draft name <input name="name" defaultValue={draft.name} maxLength={60} required /></label>
             <button className="demo-button secondary" disabled={busy}>Save name</button>
