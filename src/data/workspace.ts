@@ -18,6 +18,15 @@ export const glossClubProfile = {
   unlisted: false,
 } as const;
 
+export const pikachuShelfProfile = {
+  slug: "jamie-pikachu-shelf",
+  name: "Jamie Park’s Pikachu Shelf",
+  templateSlug: null,
+  description: "Jamie’s scrapbook of Pikachu plushies, handmade charms, and favorite Pokédex details.",
+  art: "/images/pikachu-shelf/cover-card.webp",
+  unlisted: false,
+} as const;
+
 export const campusProfile = { slug: demo.currentProfileSlug, name: "Campus Notes", templateSlug: "campus-notes", description: "Jamie’s design projects, studio experiments, and notes from the first draft.", art: "/images/campus-notes/table-card.webp", unlisted: false } as const;
 export const afterDarkProfile = { slug: "jamie-after-dark", name: "Jamie After Dark", templateSlug: "after-hours", description: "Co-op nights, cozy games, and a growing collection of pixel art.", art: "/images/discovery/after-dark.webp", unlisted: false } as const;
 
@@ -26,6 +35,7 @@ export const ownedProfiles = [
   afterDarkProfile,
   doomProfile,
   glossClubProfile,
+  pikachuShelfProfile,
 ] as const;
 
 export const materials = [
